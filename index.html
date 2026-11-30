@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kong Strong Clicker — Objectif 1 Quintillion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Russo One, Chakra Petch, Inter, Press Start 2P -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800&family=Press+Start+2P&family=Russo+One&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABLES DE THÈMES (7 THÈMES COMPLETS)
+        ========================================================= */
+        :root, body.theme-classic {
+            --bg-main: #060913;
+            --bg-pattern: radial-gradient(circle at 20% 20%, rgba(0, 180, 255, 0.14), transparent 45%),
+                          radial-gradient(circle at 80% 80%, rgba(255, 30, 56, 0.12), transparent 45%);
+            --panel-bg: rgba(13, 20, 36, 0.88);
+            --card-bg: rgba(18, 28, 50, 0.85);
+            --card-border: rgba(56, 189, 248, 0.22);
+            --accent: #00b4ff;
+            --accent-2: #0066ff;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 1rem;
+        }
+
+        /* Thème 2 : Pixel Art 8-Bit */
+        body.theme-pixel {
+            --bg-main: #11111e;
+            --bg-pattern: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px);
+            --panel-bg: #1b1b32;
+            --card-bg: #252546;
+            --card-border: #38bdf8;
+            --accent: #22c55e;
+            --accent-2: #16a34a;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --font-body: 'Chakra Petch', monospace;
+            --font-brand: 'Press Start 2P', monospace;
+            --font-tech: 'Press Start 2P', monospace;
+            --radius: 0px;
+        }
+        body.theme-pixel * {
+            border-radius: 0px !important;
+            image-rendering: pixelated;
+        }
+        body.theme-pixel .font-brand { font-size: 0.85em !important; line-height: 1.5; }
+
+        /* Thème 3 : Néon Cyberpunk */
+        body.theme-cyberpunk {
+            --bg-main: #090314;
+            --bg-pattern: linear-gradient(rgba(236, 72, 153, 0.08) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+            --panel-bg: rgba(20, 7, 41, 0.9);
+            --card-bg: rgba(34, 11, 66, 0.88);
+            --card-border: rgba(236, 72, 153, 0.55);
+            --accent: #ff00cc;
+            --accent-2: #00f0ff;
+            --text-main: #fdf4ff;
+            --text-muted: #f0abfc;
+            --font-body: 'Chakra Petch', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 0.75rem;
+            background-size: 32px 32px;
+        }
+
+        /* Thème 4 : Jungle Kong */
+        body.theme-jungle {
+            --bg-main: #051c10;
+            --bg-pattern: radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.2), transparent 50%),
+                          radial-gradient(circle at 85% 85%, rgba(234, 179, 8, 0.16), transparent 50%);
+            --panel-bg: rgba(9, 43, 24, 0.9);
+            --card-bg: rgba(15, 61, 35, 0.86);
+            --card-border: rgba(74, 222, 128, 0.4);
+            --accent: #22c55e;
+            --accent-2: #eab308;
+            --text-main: #f0fdf4;
+            --text-muted: #86efac;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 1.15rem;
+        }
+
+        /* Thème 5 : Supermarché Discount */
+        body.theme-discount {
+            --bg-main: #002b7f;
+            --bg-pattern: repeating-linear-gradient(45deg, rgba(255, 240, 0, 0.06) 0px, rgba(255, 240, 0, 0.06) 14px, transparent 14px, transparent 28px);
+            --panel-bg: rgba(0, 35, 102, 0.93);
+            --card-bg: rgba(0, 48, 135, 0.92);
+            --card-border: #fff000;
+            --accent: #e60a14;
+            --accent-2: #fff000;
+            --text-main: #ffffff;
+            --text-muted: #fde047;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 0.75rem;
+        }
+
+        /* Thème 6 : VIP Or & Luxe */
+        body.theme-vip {
+            --bg-main: #090805;
+            --bg-pattern: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16), transparent 55%);
+            --panel-bg: rgba(20, 17, 10, 0.92);
+            --card-bg: rgba(33, 27, 14, 0.88);
+            --card-border: rgba(250, 204, 21, 0.5);
+            --accent: #facc15;
+            --accent-2: #b45309;
+            --text-main: #fefce8;
+            --text-muted: #fde68a;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 1rem;
+        }
+
+        /* Thème 7 : Cosmos & Galaxie */
+        body.theme-cosmos {
+            --bg-main: #050214;
+            --bg-pattern: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.22), transparent 45%),
+                          radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.18), transparent 45%),
+                          radial-gradient(white 1px, transparent 1px);
+            --panel-bg: rgba(15, 8, 40, 0.88);
+            --card-bg: rgba(26, 15, 66, 0.85);
+            --card-border: rgba(192, 132, 252, 0.45);
+            --accent: #a855f7;
+            --accent-2: #38bdf8;
+            --text-main: #f5f3ff;
+            --text-muted: #c4b5fd;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 1.15rem;
+            background-size: auto, auto, 48px 48px;
+        }
+
+        /* =========================================================
+           STYLES GLOBAUX & COMPOSANTS
+        ========================================================= */
+        body {
+            background-color: var(--bg-main);
+            background-image: var(--bg-pattern);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .font-brand { font-family: var(--font-brand); }
+        .font-tech  { font-family: var(--font-tech); }
+
+        .theme-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(12px);
+        }
+
+        .theme-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: calc(var(--radius) * 0.8);
+            transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .theme-card:hover:not(:disabled) {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .theme-accent-bg {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #ffffff;
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 9999px; opacity: 0.7; }
+
+        /* Barre du Grand Compteur Global */
+        .trillion-bar-fill {
+            background: linear-gradient(90deg, #00b4ff, #38bdf8, #a855f7, #f59e0b, #facc15);
+            background-size: 200% 100%;
+            animation: barShimmer 3.5s linear infinite;
+            transition: width 0.08s linear;
+        }
+        @keyframes barShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Animations Canette Interactive */
+        #can-button {
+            transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        #can-button:hover { transform: scale(1.035); }
+        #can-button.can-clicked { transform: scale(0.92) rotate(-2.5deg); }
+
+        .fever-active {
+            box-shadow: 0 0 38px rgba(255, 30, 56, 0.55), inset 0 0 25px rgba(255, 30, 56, 0.25) !important;
+            border-color: #ff1e38 !important;
+            animation: feverPulse 0.75s ease-in-out infinite alternate;
+        }
+        @keyframes feverPulse {
+            from { filter: brightness(1); }
+            to   { filter: brightness(1.12); }
+        }
+
+        /* Textes flottants & Particules */
+        .floating-text {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-family: var(--font-tech);
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+            animation: floatUp 0.85s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0%   { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+            25%  { opacity: 1; transform: translate(-50%, -22px) scale(1.15); }
+            100% { opacity: 0; transform: translate(-50%, -85px) scale(0.95); }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 55;
+            animation: particleFly 0.72s ease-out forwards;
+        }
+        @keyframes particleFly {
+            0%   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3) rotate(var(--rot)); }
+        }
+
+        /* Canette dorée */
+        .golden-can {
+            position: fixed;
+            z-index: 55;
+            cursor: pointer;
+            filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.9));
+            animation: goldenBob 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes goldenBob {
+            from { transform: translateY(-7px) rotate(-6deg); }
+            to   { transform: translateY(7px) rotate(6deg); }
+        }
+
+        /* Toast notifications */
+        .toast-enter { animation: toastSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateX(30px) scale(0.95); }
+            to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* Couche d'effets d'ambiance en arrière-plan */
+        #ambient-rain-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .ambient-bubble {
+            position: absolute;
+            bottom: -30px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(0,180,255,0.1));
+            animation: bubbleRise linear forwards;
+        }
+        @keyframes bubbleRise {
+            0%   { transform: translateY(0) scale(0.8); opacity: 0.65; }
+            100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+        }
+        .ambient-bolt {
+            position: absolute;
+            font-size: 1.6rem;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px #facc15);
+            animation: boltFlash 0.65s ease-out forwards;
+        }
+        @keyframes boltFlash {
+            0%   { opacity: 0; transform: scale(0.5); }
+            25%  { opacity: 0.9; transform: scale(1.25); }
+            100% { opacity: 0; transform: scale(0.9) translateY(-20px); }
+        }
+
+        /* Aura animée sur la canette SVG */
+        .aura-pulse {
+            animation: auraSpin 5s linear infinite;
+            transform-origin: 130px 180px;
+        }
+        @keyframes auraSpin {
+            0%   { transform: rotate(0deg) scale(1); opacity: 0.7; }
+            50%  { transform: rotate(180deg) scale(1.06); opacity: 1; }
+            100% { transform: rotate(360deg) scale(1); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="theme-classic min-h-screen flex flex-col">
+
+    <!-- Couche d'effets d'ambiance -->
+    <div id="ambient-rain-layer"></div>
+
+    <!-- ==================== 1. GRAND COMPTEUR GLOBAL — OBJECTIF 1 QUINTILLION (10^30) ==================== -->
+    <div class="relative z-30 bg-black/80 backdrop-blur-md border-b border-slate-700/80 px-3 sm:px-6 py-2.5 shadow-xl">
+        <div class="max-w-[1640px] mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🌍</span>
+                        <span class="font-brand text-xs sm:text-sm uppercase tracking-wider text-amber-400">
+                            OBJECTIF : 1 QUINTILLION
+                        </span>
+                        <span id="victory-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-tech font-bold text-[10px]">
+                            👑 QUINTILLION ATTEINT !
+                        </span>
+                    </div>
+                    <span class="text-[10px] sm:text-xs font-tech text-slate-400">
+                        (10³⁰ = 1 000 trillions de milliards)
+                    </span>
+                </div>
+
+                <!-- Compteur temps réel 60 FPS + Vitesse en direct -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-tech font-bold">
+                    <span class="text-white tabular-nums">
+                        <span id="global-cans-text" class="text-amber-300 text-sm sm:text-base">0</span>
+                        <span class="text-slate-400 text-xs"> / 1 Quintillion</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs tabular-nums">
+                        +<span id="global-cps-live">0</span> / sec
+                    </span>
+                    <span id="global-pct-text" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-600 text-sky-400 text-xs tabular-nums" title="Progression logarithmique (puissance de 10)">
+                        0.00% (10^0.0)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Barre de progression logarithmique fluide (0 -> 10^30) -->
+            <div class="relative w-full h-5 bg-slate-950 rounded-full border border-slate-700 overflow-hidden shadow-inner">
+                <div id="global-progress-bar" class="h-full trillion-bar-fill rounded-full" style="width: 0%"></div>
+                <!-- Repères de paliers en échelle longue française -->
+                <div class="absolute inset-0 flex items-center justify-between px-3 text-[10px] font-tech font-bold text-white/90 pointer-events-none drop-shadow">
+                    <span class="opacity-70">0</span>
+                    <span class="px-1.5 rounded bg-black/55">1 M</span>
+                    <span class="px-1.5 rounded bg-black/55">1 B</span>
+                    <span class="px-1.5 rounded bg-black/55">1 T</span>
+                    <span class="px-1.5 rounded bg-black/55">1 Q</span>
+                    <span class="px-1.5 rounded bg-amber-500/85 text-slate-950">1 Qi 🏆</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HEADER PRINCIPAL ==================== -->
+    <header class="relative z-20 bg-black/50 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-2.5">
+        <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl theme-accent-bg flex items-center justify-center shadow-lg font-brand text-xl">
+                    ⚡
+                </div>
+                <div>
+                    <h1 class="font-brand text-lg sm:text-2xl leading-none tracking-wide">
+                        KONG <span style="color: var(--accent);">STRONG</span> <span class="text-amber-400 text-sm sm:text-base">CLICKER</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-xs font-tech uppercase tracking-widest" style="color: var(--text-muted);">
+                        Édition 1 Quintillion • Ascension & Personnalisation
+                    </p>
+                </div>
+            </div>
+
+            <!-- Indicateurs actifs -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="badge-frenzy" class="hidden px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold font-tech animate-pulse">
+                    🌟 FRÉNÉSIE x7 (<span id="frenzy-timer">15</span>s)
+                </div>
+                <div id="badge-fever" class="hidden px-3 py-1 rounded-full bg-red-600/25 border border-red-500 text-red-300 text-xs font-bold font-tech animate-pulse">
+                    🔥 SURCHARGE x<span id="fever-mult-badge">3</span> (<span id="fever-timer">10</span>s)
+                </div>
+                <div class="px-3 py-1 rounded-full bg-purple-950/70 border border-purple-500/60 text-purple-200 text-xs font-bold font-tech" title="Cristaux de Taurine (Prestige)">
+                    💎 <span id="header-crystals">0</span> Cristaux (<span id="header-prestige-bonus">+0%</span>)
+                </div>
+                <div class="px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/60 text-emerald-200 text-xs font-bold font-tech" title="Bonus des Succès (+3% chacun)">
+                    🏆 <span id="header-ach-count">0</span>/<span id="header-ach-total">42</span> (+<span id="header-ach-bonus">0</span>%)
+                </div>
+            </div>
+
+            <!-- Utilitaires : Son, Sauvegarde, Export/Import, Reset -->
+            <div class="flex items-center gap-1.5">
+                <button id="btn-sound" class="p-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-sky-400 transition text-sm" title="Activer/Couper le son">
+                    <span id="sound-icon">🔊</span>
+                </button>
+                <button id="btn-save" class="px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-sky-400 transition text-xs font-tech font-bold" title="Sauvegarder maintenant">
+                    💾 <span class="hidden sm:inline">Sauver</span>
+                </button>
+                <button id="btn-export-import" class="px-2.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-400 transition text-xs font-tech font-bold" title="Exporter ou Importer votre sauvegarde">
+                    📋 <span class="hidden sm:inline">Code</span>
+                </button>
+                <button id="btn-reset" class="px-2.5 py-2 rounded-xl bg-red-950/70 border border-red-700/60 hover:bg-red-900 text-red-200 transition text-xs font-tech font-bold" title="Tout réinitialiser">
+                    🗑️
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. CONTENU PRINCIPAL ==================== -->
+    <main class="relative z-10 flex-1 max-w-[1640px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- ========== COLONNE GAUCHE : CANETTE INTERACTIVE & STATS ========== -->
+        <section id="click-panel" class="lg:col-span-5 xl:col-span-4 theme-panel p-4 sm:p-5 flex flex-col items-center relative overflow-hidden">
+            <!-- Halo d'ambiance dynamique selon la saveur -->
+            <div id="can-ambient-glow" class="absolute inset-0 pointer-events-none opacity-35 transition-all duration-500"></div>
+
+            <!-- Compteur de stock actuel -->
+            <div class="relative z-10 text-center w-full mb-2">
+                <div class="text-[11px] font-tech uppercase tracking-widest" style="color: var(--text-muted);">
+                    Canettes en Stock
+                </div>
+                <div id="cans-count" class="font-brand text-3xl sm:text-4xl text-white drop-shadow-md tabular-nums mt-0.5">
+                    0
+                </div>
+                <div class="flex items-center justify-center gap-3 mt-1.5 text-xs sm:text-sm font-tech font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-black/50 border border-sky-500/40 text-sky-300 tabular-nums">
+                        ⚡ <span id="cps-display">0</span> / sec
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-black/50 border border-amber-500/40 text-amber-300 tabular-nums">
+                        👆 +<span id="cpc-display">1</span> / clic
+                    </span>
+                </div>
+            </div>
+
+            <!-- CANETTE SVG INTERACTIVE + 6 ACCESSOIRES -->
+            <div class="relative z-10 my-2 flex items-center justify-center w-full">
+                <button id="can-button" aria-label="Cliquer sur la canette Kong Strong" class="focus:outline-none select-none p-2">
+                    <svg viewBox="0 0 260 360" class="w-52 sm:w-60 h-auto drop-shadow-[0_18px_32px_rgba(0,0,0,0.8)]">
+                        <defs>
+                            <linearGradient id="canBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop id="grad-stop-1" offset="0%" stop-color="#070b14"/>
+                                <stop id="grad-stop-2" offset="28%" stop-color="#1b263b"/>
+                                <stop id="grad-stop-3" offset="52%" stop-color="#0d1321"/>
+                                <stop id="grad-stop-4" offset="78%" stop-color="#1b263b"/>
+                                <stop id="grad-stop-5" offset="100%" stop-color="#070b14"/>
+                            </linearGradient>
+                            <linearGradient id="canAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop id="accent-stop-1" offset="0%" stop-color="#00b4ff"/>
+                                <stop id="accent-stop-2" offset="100%" stop-color="#0055ff"/>
+                            </linearGradient>
+                            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#64748b"/>
+                                <stop offset="25%" stop-color="#e2e8f0"/>
+                                <stop offset="50%" stop-color="#94a3b8"/>
+                                <stop offset="75%" stop-color="#f8fafc"/>
+                                <stop offset="100%" stop-color="#475569"/>
+                            </linearGradient>
+                            <linearGradient id="glossGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                                <stop offset="35%" stop-color="rgba(255,255,255,0.22)"/>
+                                <stop offset="65%" stop-color="rgba(255,255,255,0.04)"/>
+                                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- ACCESSOIRE ARRIÈRE 1 : AURA ÉLECTRIQUE -->
+                        <g id="acc-svg-aura" class="hidden aura-pulse">
+                            <ellipse cx="130" cy="185" rx="112" ry="150" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="18 12" opacity="0.85"/>
+                            <ellipse cx="130" cy="185" rx="98" ry="136" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="10 14" opacity="0.85"/>
+                        </g>
+
+                        <!-- ACCESSOIRE ARRIÈRE 2 : AILES DE FEU -->
+                        <g id="acc-svg-wings" class="hidden">
+                            <path d="M 58 175 C 12 130, 6 165, 22 195 C 8 205, 16 235, 42 238 C 28 250, 40 268, 58 260 Z" fill="#f97316" stroke="#fef08a" stroke-width="2" opacity="0.92"/>
+                            <path d="M 58 190 C 26 165, 22 185, 36 208 C 26 218, 35 234, 58 238 Z" fill="#facc15" opacity="0.75"/>
+                            <path d="M 202 175 C 248 130, 254 165, 238 195 C 252 205, 244 235, 218 238 C 232 250, 220 268, 202 260 Z" fill="#f97316" stroke="#fef08a" stroke-width="2" opacity="0.92"/>
+                            <path d="M 202 190 C 234 165, 238 185, 224 208 C 234 218, 225 234, 202 238 Z" fill="#facc15" opacity="0.75"/>
+                        </g>
+
+                        <!-- CORPS DE LA CANETTE -->
+                        <g>
+                            <!-- Base métallique -->
+                            <path d="M 66 306 L 76 322 C 90 330, 170 330, 184 322 L 194 306 Z" fill="url(#metalGrad)" stroke="#334155" stroke-width="1.5"/>
+                            <!-- Cylindre principal -->
+                            <path d="M 60 88 C 60 76, 72 68, 76 62 L 184 62 C 188 68, 200 76, 200 88 L 200 302 C 200 314, 186 318, 130 318 C 74 318, 60 314, 60 302 Z" fill="url(#canBodyGrad)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+                            <!-- Bandes graphiques dynamiques -->
+                            <path d="M 60 116 L 200 94 L 200 120 L 60 142 Z" fill="url(#canAccentGrad)" opacity="0.9"/>
+                            <path d="M 60 256 L 200 234 L 200 248 L 60 270 Z" fill="url(#canAccentGrad)" opacity="0.85"/>
+
+                            <!-- Éclair central -->
+                            <polygon points="138,118 106,184 130,184 116,246 160,170 135,170" fill="url(#canAccentGrad)" opacity="0.28"/>
+
+                            <!-- Texte KONG STRONG -->
+                            <text x="130" y="168" text-anchor="middle" font-family="'Russo One', sans-serif" font-size="34" fill="#ffffff" letter-spacing="2" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.9));">KONG</text>
+                            <text id="can-text-strong" x="130" y="198" text-anchor="middle" font-family="'Russo One', sans-serif" font-size="25" fill="#00b4ff" letter-spacing="2" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.9));">STRONG</text>
+
+                            <!-- Badge Saveur -->
+                            <rect x="76" y="210" width="108" height="20" rx="10" fill="rgba(0,0,0,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                            <text id="can-flavor-label" x="130" y="224" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9.5" fill="#38bdf8" letter-spacing="0.8">CLASSIQUE ORIGINAL</text>
+
+                            <!-- Mentions énergétiques -->
+                            <text x="130" y="286" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9" fill="rgba(255,255,255,0.68)" letter-spacing="1.5">TAURINE • CAFÉINE • 250ML</text>
+
+                            <!-- Reflet brillant -->
+                            <rect x="74" y="72" width="32" height="240" rx="14" fill="url(#glossGrad)"/>
+
+                            <!-- Sommet aluminium & languette -->
+                            <ellipse cx="130" cy="62" rx="54" ry="12" fill="url(#metalGrad)" stroke="#475569" stroke-width="1.5"/>
+                            <ellipse cx="130" cy="60" rx="46" ry="8.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+                            <rect x="116" y="55" width="28" height="9" rx="4.5" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+                            <circle cx="136" cy="59.5" r="2.6" fill="#475569"/>
+                        </g>
+
+                        <!-- ACCESSOIRE AVANT 3 : HALO COSMIQUE -->
+                        <g id="acc-svg-halo" class="hidden" transform="translate(130, 32)">
+                            <ellipse cx="0" cy="0" rx="56" ry="12" fill="none" stroke="#c084fc" stroke-width="5" opacity="0.9"/>
+                            <ellipse cx="0" cy="0" rx="56" ry="12" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="10 6"/>
+                        </g>
+
+                        <!-- ACCESSOIRE AVANT 4 : LUNETTES DE SOLEIL -->
+                        <g id="acc-svg-glasses" class="hidden" transform="translate(130, 196)">
+                            <rect x="-42" y="-9" width="84" height="6" fill="#000000"/>
+                            <rect x="-36" y="-5" width="30" height="16" fill="#000000"/>
+                            <rect x="6" y="-5" width="30" height="16" fill="#000000"/>
+                            <rect x="-31" y="-2" width="6" height="4" fill="#ffffff"/>
+                            <rect x="-25" y="2" width="6" height="4" fill="#ffffff"/>
+                            <rect x="11" y="-2" width="6" height="4" fill="#ffffff"/>
+                            <rect x="17" y="2" width="6" height="4" fill="#ffffff"/>
+                        </g>
+
+                        <!-- ACCESSOIRE AVANT 5 : CASQUETTE STREET -->
+                        <g id="acc-svg-cap" class="hidden" transform="translate(130, 62)">
+                            <path d="M -52 12 C -50 -22, 50 -22, 52 12 Z" fill="#1e293b" stroke="#00f0ff" stroke-width="2"/>
+                            <path d="M -52 12 L 72 18 C 68 26, 20 26, -52 16 Z" fill="#0f172a" stroke="#00f0ff" stroke-width="2"/>
+                            <circle cx="0" cy="-14" r="5" fill="#00f0ff"/>
+                            <text x="0" y="6" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="11" fill="#00f0ff">KONG</text>
+                        </g>
+
+                        <!-- ACCESSOIRE AVANT 6 : COURONNE ROYALE -->
+                        <g id="acc-svg-crown" class="hidden" transform="translate(130, 56)">
+                            <path d="M -42 14 L -48 -18 L -20 -2 L 0 -28 L 20 -2 L 48 -18 L 42 14 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5"/>
+                            <rect x="-42" y="8" width="84" height="10" rx="3" fill="#eab308" stroke="#b45309" stroke-width="2"/>
+                            <circle cx="0" cy="-8" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+                            <circle cx="-24" cy="2" r="3.5" fill="#38bdf8"/>
+                            <circle cx="24" cy="2" r="3.5" fill="#38bdf8"/>
+                        </g>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Jauge de Surcharge Caféine -->
+            <div class="w-full relative z-10 mt-1 bg-black/45 border border-slate-700/80 rounded-xl p-3">
+                <div class="flex items-center justify-between text-xs font-tech mb-1.5">
+                    <span class="font-bold text-slate-200 flex items-center gap-1.5">
+                        <span>🔥</span> SURCHARGE CAFÉINE
+                    </span>
+                    <span id="fever-status-text" class="text-amber-400 font-bold">0%</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                    <div id="fever-bar" class="h-full rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 transition-all duration-100" style="width: 0%"></div>
+                </div>
+                <p id="fever-hint-text" class="text-[11px] mt-1.5 text-center" style="color: var(--text-muted);">
+                    Cliquez vite pour déclencher <strong class="text-amber-400">x3 production</strong> pendant 10s !
+                </p>
+            </div>
+
+            <!-- Mini-Statistiques de la manche -->
+            <div class="w-full relative z-10 mt-3 grid grid-cols-3 gap-2 text-center font-tech">
+                <div class="bg-black/40 border border-slate-800 rounded-xl p-2">
+                    <div class="text-[10px]" style="color: var(--text-muted);">Manche</div>
+                    <div id="stat-run-cans" class="text-xs sm:text-sm font-bold text-white tabular-nums">0</div>
+                </div>
+                <div class="bg-black/40 border border-slate-800 rounded-xl p-2">
+                    <div class="text-[10px]" style="color: var(--text-muted);">Clics</div>
+                    <div id="stat-total-clicks" class="text-xs sm:text-sm font-bold text-sky-300 tabular-nums">0</div>
+                </div>
+                <div class="bg-black/40 border border-slate-800 rounded-xl p-2">
+                    <div class="text-[10px]" style="color: var(--text-muted);">Saveurs</div>
+                    <div id="stat-flavor-bonus" class="text-xs sm:text-sm font-bold text-emerald-300 tabular-nums">+0%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== COLONNE DROITE : ONGLETS DE GESTION ========== -->
+        <section class="lg:col-span-7 xl:col-span-8 theme-panel p-3 sm:p-4 flex flex-col min-h-[600px] lg:max-h-[calc(100vh-175px)]">
+            <!-- Barre de navigation des 6 onglets -->
+            <nav class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-3 bg-black/45 p-1.5 rounded-xl border border-slate-800/80">
+                <button data-tab="generators" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all theme-accent-bg shadow">
+                    🏭 Usines
+                </button>
+                <button data-tab="upgrades" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white">
+                    ⚡ Boosts <span id="tab-upg-badge" class="text-amber-300"></span>
+                </button>
+                <button data-tab="flavors" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white">
+                    🥫 Saveurs
+                </button>
+                <button data-tab="prestige" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white">
+                    🌌 Prestige
+                </button>
+                <button data-tab="shop" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white">
+                    🎨 Boutique
+                </button>
+                <button data-tab="achievements" class="tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white">
+                    🏆 Succès
+                </button>
+            </nav>
+
+            <!-- ==================== ONGLET 1 : GÉNÉRATEURS (16 TIERS) ==================== -->
+            <div id="tab-generators" class="tab-content flex-1 flex flex-col min-h-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-800/80">
+                    <div>
+                        <h2 class="font-brand text-base sm:text-lg">RAYON LOGISTIQUE KONG STRONG</h2>
+                        <p class="text-[11px]" style="color: var(--text-muted);">16 tiers de production automatique pour atteindre le Quintillion (10³⁰)</p>
+                    </div>
+                    <!-- Boutons x1 / x10 / x100 / MAX -->
+                    <div class="flex items-center gap-1 bg-black/50 p-1 rounded-xl border border-slate-700 font-tech text-xs font-bold">
+                        <button data-buy="1" class="buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg">x1</button>
+                        <button data-buy="10" class="buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">x10</button>
+                        <button data-buy="100" class="buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">x100</button>
+                        <button data-buy="MAX" class="buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">MAX</button>
+                    </div>
+                </div>
+                <div id="generators-list" class="flex-1 overflow-y-auto pr-1 grid grid-cols-1 md:grid-cols-2 gap-2.5 content-start"></div>
+            </div>
+
+            <!-- ==================== ONGLET 2 : AMÉLIORATIONS ==================== -->
+            <div id="tab-upgrades" class="tab-content hidden flex-1 flex flex-col min-h-0">
+                <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-800/80">
+                    <div>
+                        <h2 class="font-brand text-base sm:text-lg">BOOSTS & SYNERGIES</h2>
+                        <p class="text-[11px]" style="color: var(--text-muted);">Multiplicateurs de clics, d'usines (x2 / x5 / x10) et de Surcharge</p>
+                    </div>
+                    <span id="upgrades-counter" class="text-xs font-tech font-bold px-2.5 py-1 rounded-full bg-black/50 border border-slate-700 text-amber-300">0 / 0</span>
+                </div>
+                <div id="upgrades-list" class="flex-1 overflow-y-auto pr-1 grid grid-cols-1 md:grid-cols-2 gap-2.5 content-start"></div>
+            </div>
+
+            <!-- ==================== ONGLET 3 : SAVEURS (RÉINITIALISÉES AU PRESTIGE) ==================== -->
+            <div id="tab-flavors" class="tab-content hidden flex-1 flex flex-col min-h-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-800/80">
+                    <div>
+                        <h2 class="font-brand text-base sm:text-lg">SAVEURS & COULEURS DE CANETTE</h2>
+                        <p class="text-[11px] text-amber-300">
+                            ⚠️ Les saveurs donnent un bonus cumulatif, mais sont <strong>perdues lors d'un Prestige</strong> !
+                        </p>
+                    </div>
+                    <span id="flavors-counter" class="text-xs font-tech font-bold px-2.5 py-1 rounded-full bg-black/50 border border-slate-700 text-sky-300">1 / 8</span>
+                </div>
+                <div id="flavors-list" class="flex-1 overflow-y-auto pr-1 grid grid-cols-1 md:grid-cols-2 gap-2.5 content-start"></div>
+            </div>
+
+            <!-- ==================== ONGLET 4 : PRESTIGE (ASCENSION TAURINE) ==================== -->
+            <div id="tab-prestige" class="tab-content hidden flex-1 overflow-y-auto pr-1 space-y-4">
+                <div class="bg-gradient-to-br from-purple-950/85 via-indigo-950/80 to-slate-950 border border-purple-500/50 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="space-y-1.5 text-center md:text-left">
+                            <h2 class="font-brand text-xl text-purple-300">🌌 ASCENSION TAURINE</h2>
+                            <p class="text-xs text-slate-300 max-w-xl">
+                                Indispensable pour atteindre le Quintillion (10³⁰) ! Convertissez votre manche actuelle en <strong class="text-amber-300">Cristaux de Taurine</strong> (+25% de production permanente chacun) et débloquez des améliorations d'Ascension.
+                            </p>
+                            <div class="text-[11px] bg-red-950/70 border border-red-500/50 text-red-200 rounded-lg px-3 py-1.5 inline-block">
+                                ⚠️ <strong>Règle stricte :</strong> Le Prestige réinitialise vos canettes, générateurs, boosts classiques <strong>ET toutes vos couleurs/saveurs de canette</strong>. Vos Succès, Thèmes, Accessoires et le Compteur 1 Quintillion sont conservés.
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 shrink-0 w-full md:w-64">
+                            <div class="grid grid-cols-2 gap-2 w-full text-center font-tech">
+                                <div class="bg-black/50 border border-purple-500/40 rounded-xl p-2">
+                                    <div class="text-[10px] text-slate-400">Cristaux Actuels</div>
+                                    <div id="prestige-current" class="text-lg font-bold text-purple-300">0</div>
+                                </div>
+                                <div class="bg-black/50 border border-amber-500/40 rounded-xl p-2">
+                                    <div class="text-[10px] text-slate-400">Gain Prestige</div>
+                                    <div id="prestige-gain" class="text-lg font-bold text-amber-400">+0</div>
+                                </div>
+                            </div>
+                            <button id="btn-prestige" disabled class="w-full py-2.5 px-4 rounded-xl font-brand text-xs sm:text-sm tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg transition-all">
+                                LANCER L'ASCENSION (Seuil: 1M)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Améliorations permanentes de Prestige -->
+                <div>
+                    <h3 class="font-brand text-sm text-purple-300 mb-2">💎 AMÉLIORATIONS PERMANENTES D'ASCENSION</h3>
+                    <div id="prestige-upgrades-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- ==================== ONGLET 5 : BOUTIQUE & STYLES ==================== -->
+            <div id="tab-shop" class="tab-content hidden flex-1 overflow-y-auto pr-1 space-y-5">
+                <div class="pb-2 border-b border-slate-800/80">
+                    <h2 class="font-brand text-base sm:text-lg">🎨 BOUTIQUE DE PERSONNALISATION</h2>
+                    <p class="text-[11px] text-emerald-300">
+                        ✅ Tout ce que vous achetez ici est <strong>conservé définitivement</strong> même après un Prestige !
+                    </p>
+                </div>
+
+                <!-- 1. Thèmes du site -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-brand text-sm text-amber-400">🖥️ STYLES & THÈMES DU SITE</h3>
+                        <span id="shop-themes-count" class="text-xs font-tech text-slate-400">1/7</span>
+                    </div>
+                    <div id="shop-themes-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- 2. Accessoires SVG pour la canette -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-brand text-sm text-sky-400">🕶️ ACCESSOIRES POUR LA CANETTE (CUMULABLES)</h3>
+                        <span id="shop-acc-count" class="text-xs font-tech text-slate-400">0/6</span>
+                    </div>
+                    <div id="shop-accessories-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- 3. Effets d'ambiance -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-brand text-sm text-purple-400">✨ EFFETS D'AMBIANCE</h3>
+                        <span id="shop-fx-count" class="text-xs font-tech text-slate-400">0/3</span>
+                    </div>
+                    <div id="shop-effects-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- ==================== ONGLET 6 : SUCCÈS (42 SUCCÈS) ==================== -->
+            <div id="tab-achievements" class="tab-content hidden flex-1 flex flex-col min-h-0">
+                <div class="mb-3 pb-2 border-b border-slate-800/80">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 class="font-brand text-base sm:text-lg">🏆 SUCCÈS (+3% PRODUCTION CHACUN)</h2>
+                        <span id="achievements-summary" class="text-xs font-tech font-bold text-emerald-300">0 / 42 (+0% prod.)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+                        <div id="achievements-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="achievements-list" class="flex-1 overflow-y-auto pr-1 space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== CONTENEUR DE TOASTS ==================== -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== MODALE DE CONFIRMATION ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0f172a] border border-slate-600 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <h3 id="modal-title" class="font-brand text-lg text-amber-400">Confirmation</h3>
+            <p id="modal-message" class="text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="modal-cancel" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-tech font-bold text-slate-200">Annuler</button>
+                <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 text-xs font-tech font-bold text-white shadow">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE EXPORT / IMPORT SAUVEGARDE ==================== -->
+    <div id="save-modal-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0f172a] border border-slate-600 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="font-brand text-lg text-sky-400">📋 EXPORT / IMPORT SAUVEGARDE</h3>
+                <button id="save-modal-close" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <p class="text-xs text-slate-300">Copiez ce code pour sauvegarder votre partie ou collez un code existant puis cliquez sur Importer.</p>
+            <textarea id="save-code-area" rows="5" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-sky-400"></textarea>
+            <div class="flex flex-wrap justify-end gap-2">
+                <button id="btn-copy-save" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-tech font-bold text-white">📋 Copier le code</button>
+                <button id="btn-import-save" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-tech font-bold text-white">📥 Importer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE DE VICTOIRE 1 QUINTILLION ==================== -->
+    <div id="victory-modal-overlay" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-amber-950/95 via-slate-950 to-slate-950 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 text-center shadow-[0_0_50px_rgba(251,191,36,0.45)] space-y-4">
+            <div class="text-5xl animate-bounce">👑⚡🌌</div>
+            <h2 class="font-brand text-2xl sm:text-3xl text-amber-400">1 QUINTILLION DE CANETTES !</h2>
+            <p class="text-sm text-slate-200 leading-relaxed">
+                LÉGENDAIRE ! Vous avez atteint l'objectif ultime de <strong>1 Quintillion (10³⁰ = 1 000 trillions de milliards)</strong> de canettes Kong Strong ! Le multivers entier tourne désormais à la taurine grâce à vous.
+            </p>
+            <div class="bg-black/50 border border-amber-500/40 rounded-xl p-3 text-xs font-tech text-amber-200">
+                Vous pouvez fermer cette fenêtre et continuer à jouer en <strong>Mode Infini</strong> pour explorer les Quintilliards, Sextillions et compléter 100% du jeu !
+            </div>
+            <button id="victory-modal-close" class="w-full py-3 rounded-xl font-brand text-sm bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 hover:brightness-110 shadow-lg">
+                CONTINUER EN MODE INFINI 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT DU JEU ==================== -->
+    <script>
+    (() => {
+        'use strict';
+
+        // =========================================================================
+        // 1. CONSTANTES & DONNÉES DU JEU (OBJECTIF 1 QUINTILLION = 10^30)
+        // =========================================================================
+        const GOAL_QUINTILLION = 1e30;
+        const PRESTIGE_THRESHOLD = 1e6; // 1 Million dans la manche actuelle
+        const SAVE_KEY = 'kong_strong_quintillion_v3';
+
+        // 16 GÉNÉRATEURS ÉQUILIBRÉS POUR MONTER JUSQU'À 10^30
+        const GENERATORS_DATA = [
+            { id: 'coin',        name: 'Pièce de 50cts',            icon: '🪙', baseCps: 0.5,       baseCost: 15,        desc: 'Trouvée au fond d’une poche pour une canette fraîche.' },
+            { id: 'cart',        name: 'Chariot Lidl',              icon: '🛒', baseCps: 4,         baseCost: 120,       desc: 'Un chariot rempli à ras bord de packs de 6.' },
+            { id: 'pallet',      name: 'Palette de Canettes',       icon: '📦', baseCps: 25,        baseCost: 1200,      desc: 'Une palette entière filmée prête pour la tête de gondole.' },
+            { id: 'truck',       name: 'Camion Frigorifique',       icon: '🚚', baseCps: 180,       baseCost: 15000,     desc: 'Livraison express à 2°C directement depuis la plateforme.' },
+            { id: 'warehouse',   name: 'Entrepôt Régional',         icon: '🏢', baseCps: 1400,      baseCost: 200000,    desc: 'Des allées infinies de racks remplis de Kong Strong.' },
+            { id: 'factory',     name: 'Usine de Taurine',          icon: '🏭', baseCps: 12000,     baseCost: 3e6,       desc: 'Des lignes haute cadence tournant 24h/24.' },
+            { id: 'pipeline',    name: 'Pipeline Caféiné',          icon: '🛢️', baseCps: 110000,    baseCost: 5e7,       desc: 'Achemine la Kong Strong sous pression à travers le continent.' },
+            { id: 'plant',       name: 'Centrale Énergétique Kong', icon: '⚛️', baseCps: 1.2e6,     baseCost: 1e9,       desc: 'Synthèse atomique de caféine et vitamines B.' },
+            { id: 'station',     name: 'Station Orbitale Lidl',     icon: '🛰️', baseCps: 1.8e7,     baseCost: 2.5e10,    desc: 'Largage orbital de canettes partout sur Terre.' },
+            { id: 'dyson',       name: 'Sphère de Dyson Caféinée',  icon: '☀️', baseCps: 3.2e8,     baseCost: 7.5e11,    desc: 'Capte l’énergie d’une étoile pour produire de la taurine.' },
+            { id: 'singularity', name: 'Singularité Taurine',       icon: '🌀', baseCps: 8e9,       baseCost: 3e13,      desc: 'Compression infinie de caféine dans un point quantique.' },
+            { id: 'forge',       name: 'Forge Stellaire Kong',      icon: '🔥', baseCps: 2.5e11,    baseCost: 1.5e15,    desc: 'Forgeant des constellations entières de canettes glacées.' },
+            { id: 'network',     name: 'Réseau Galactique Discount',icon: '🌠', baseCps: 1e13,      baseCost: 1e17,      desc: 'Livraison supraluminique dans toute la Voie Lactée.' },
+            { id: 'blackhole',   name: 'Trou Noir de Caféine',      icon: '🕳️', baseCps: 6e14,      baseCost: 1e19,      desc: 'Convertit la matière noire en boisson énergisante pure.' },
+            { id: 'spacetime',   name: 'Tissu Spatio-Temporel Kong',icon: '⏳', baseCps: 8e16,      baseCost: 2e21,      desc: 'Plie le temps pour récolter les canettes du futur.' },
+            { id: 'multiverse',  name: 'Multivers Kong Strong Infini',icon:'🌌', baseCps: 1.5e19,   baseCost: 5e23,      desc: 'Importe des quintillions de canettes d’univers parallèles.' }
+        ];
+
+        // 8 SAVEURS / COULEURS DE CANETTE (STRICTEMENT RÉINITIALISÉES AU PRESTIGE !)
+        const FLAVORS_DATA = [
+            {
+                id: 'original', name: 'Classique Original', subtitle: 'Noir & Bleu Électrique', cost: 0, bonusPct: 0,
+                desc: 'La recette classique indispensable. Gratuite par défaut.',
+                colors: { b1: '#070b14', b2: '#1b263b', b3: '#0d1321', a1: '#00b4ff', a2: '#0055ff', glow: '#00b4ff', badge: '#38bdf8', strong: '#00b4ff' }
+            },
+            {
+                id: 'wildpower', name: 'Wild Power', subtitle: 'Rouge Crimson & Noir', cost: 2000, bonusPct: 20,
+                desc: 'Puissance brute et énergie sauvage. +20% production.',
+                colors: { b1: '#140508', b2: '#3d0b16', b3: '#1f060c', a1: '#ff1e38', a2: '#991b1b', glow: '#ff1e38', badge: '#fecdd3', strong: '#ff1e38' }
+            },
+            {
+                id: 'sugarfree', name: 'Sugar Free', subtitle: 'Argent & Cyan Glacé', cost: 50000, bonusPct: 40,
+                desc: 'Zéro sucre, finition aluminium brossé. +40% production.',
+                colors: { b1: '#1e293b', b2: '#64748b', b3: '#334155', a1: '#22d3ee', a2: '#0891b2', glow: '#22d3ee', badge: '#cffafe', strong: '#22d3ee' }
+            },
+            {
+                id: 'mangoloco', name: 'Mango Loco', subtitle: 'Orange & Jaune Soleil', cost: 2e6, bonusPct: 75,
+                desc: 'Explosion mangue solaire ultra-vitaminée. +75% production.',
+                colors: { b1: '#3b1506', b2: '#9a3412', b3: '#5c1f09', a1: '#facc15', a2: '#f97316', glow: '#f97316', badge: '#fef08a', strong: '#facc15' }
+            },
+            {
+                id: 'tropical', name: 'Tropical', subtitle: 'Vert Émeraude & Turquoise', cost: 1e8, bonusPct: 120,
+                desc: 'Saveur exotique fraîcheur des îles. +120% production.',
+                colors: { b1: '#052e16', b2: '#15803d', b3: '#14532d', a1: '#2dd4bf', a2: '#10b981', glow: '#2dd4bf', badge: '#ccfbf1', strong: '#4ade80' }
+            },
+            {
+                id: 'colakong', name: 'Cola Kong', subtitle: 'Caramel Foncé & Or', cost: 1e10, bonusPct: 180,
+                desc: 'Alliance explosive du cola et de la taurine. +180% production.',
+                colors: { b1: '#1c0f08', b2: '#5c2d16', b3: '#361a0c', a1: '#f59e0b', a2: '#b45309', glow: '#f59e0b', badge: '#fde68a', strong: '#fbbf24' }
+            },
+            {
+                id: 'baies', name: 'Baies Rouges', subtitle: 'Violet & Rose Flashy', cost: 5e12, bonusPct: 260,
+                desc: 'Baies électriques haute tension. +260% production.',
+                colors: { b1: '#1b072e', b2: '#4c1478', b3: '#290a45', a1: '#f472b6', a2: '#c026d3', glow: '#e879f9', badge: '#fbcfe8', strong: '#f472b6' }
+            },
+            {
+                id: 'cosmique', name: 'Édition Cosmique', subtitle: 'Indigo & Plasma Stellaire', cost: 1e16, bonusPct: 400,
+                desc: 'Distillée au cœur d’une supernova. +400% production.',
+                colors: { b1: '#07041c', b2: '#2e1065', b3: '#13083b', a1: '#a855f7', a2: '#38bdf8', glow: '#a855f7', badge: '#e9d5ff', strong: '#c084fc' }
+            }
+        ];
+
+        // AMÉLIORATIONS CLASSIQUES (CLICS, GÉNÉRATEURS x2/x5/x10, SYNERGIES, SURCHARGE, CANETTES DORÉES)
+        const UPGRADES_DATA = [
+            // Clics
+            { id: 'c1', name: 'Décapsuleur Turbo',    icon: '🔧', cost: 50,       desc: 'Double la puissance des clics (x2).', type: 'clickMult', val: 2, req: s => s.totalClicks >= 10 },
+            { id: 'c2', name: 'Double Poignée',       icon: '🙌', cost: 800,      desc: 'Triple la puissance des clics (x3).', type: 'clickMult', val: 3, req: s => s.totalCansRun >= 300 },
+            { id: 'c3', name: 'Paille XXL',           icon: '🥤', cost: 10000,    desc: 'Ajoute +2% de votre CPS à chaque clic.', type: 'clickCps', val: 0.02, req: s => s.totalCansRun >= 3000 },
+            { id: 'c4', name: 'Gants en Titane',      icon: '🧤', cost: 500000,   desc: 'Multiplie la puissance des clics par x5.', type: 'clickMult', val: 5, req: s => s.totalCansRun >= 150000 },
+            { id: 'c5', name: 'Injection Taurine',    icon: '💉', cost: 5e7,      desc: 'Ajoute +5% de votre CPS à chaque clic.', type: 'clickCps', val: 0.05, req: s => s.totalCansRun >= 1e7 },
+            // Surcharge & Canettes dorées
+            { id: 'f1', name: 'Surcharge Étendue',    icon: '🔥', cost: 20000,    desc: 'La Surcharge Caféine dure 15s au lieu de 10s.', type: 'feverDur', val: 5, req: s => s.feversTriggered >= 1 },
+            { id: 'f2', name: 'Hyper-Caféine x6',     icon: '⚡', cost: 1e6,      desc: 'La Surcharge Caféine passe de x3 à x6 !', type: 'feverMult', val: 6, req: s => s.feversTriggered >= 3 },
+            { id: 'f3', name: 'Surcharge Nova x12',   icon: '💥', cost: 1e10,     desc: 'La Surcharge Caféine passe à x12 !', type: 'feverMult', val: 12, req: s => s.feversTriggered >= 10 },
+            { id: 'g_freq', name: 'Radar Promo Flash',icon: '📡', cost: 50000,    desc: 'Les Canettes Dorées apparaissent 35% plus souvent.', type: 'goldenFreq', val: 0.65, req: s => s.goldenClicked >= 1 },
+            // Synergies
+            { id: 'syn1', name: 'Synergie Logistique',icon: '🔗', cost: 500000,   desc: '+2% de production globale par 10 générateurs possédés.', type: 'synergyGen', val: 0.02, req: s => getTotalGenerators(s) >= 50 },
+            { id: 'syn2', name: 'Hyper-Synergie Kong',icon: '🧬', cost: 1e11,     desc: '+5% de production globale par 10 générateurs possédés.', type: 'synergyGen', val: 0.05, req: s => getTotalGenerators(s) >= 250 },
+            // Multiplicateurs de générateurs (x2 à 5, x5 à 25, x10 à 50)
+            ...GENERATORS_DATA.map(g => ({
+                id: `gm1_${g.id}`, name: `Boost ${g.name}`, icon: g.icon,
+                cost: Math.floor(g.baseCost * 12),
+                desc: `Double la production de : ${g.name} (x2).`,
+                type: 'genMult', genId: g.id, val: 2,
+                req: s => (s.generators[g.id] || 0) >= 5
+            })),
+            ...GENERATORS_DATA.map(g => ({
+                id: `gm2_${g.id}`, name: `Overclock ${g.name}`, icon: '⚙️',
+                cost: Math.floor(g.baseCost * 180),
+                desc: `Multiplie par x5 la production de : ${g.name}.`,
+                type: 'genMult', genId: g.id, val: 5,
+                req: s => (s.generators[g.id] || 0) >= 25
+            })),
+            ...GENERATORS_DATA.map(g => ({
+                id: `gm3_${g.id}`, name: `Transcendance ${g.name}`, icon: '🌟',
+                cost: Math.floor(g.baseCost * 5000),
+                desc: `Multiplie par x10 la production de : ${g.name}.`,
+                type: 'genMult', genId: g.id, val: 10,
+                req: s => (s.generators[g.id] || 0) >= 50
+            }))
+        ];
+
+        // AMÉLIORATIONS PERMANENTES DE PRESTIGE (ACHETÉES AVEC DES CRISTAUX DE TAURINE)
+        const PRESTIGE_UPGRADES = [
+            { id: 'p_start', name: 'Kit de Démarrage',       icon: '🚀', cost: 2,     desc: 'Démarre chaque manche avec 2 500 canettes et 10 Pièces de 50cts.' },
+            { id: 'p_click', name: 'Doigt Divin',            icon: '👆', cost: 5,     desc: 'Multiplie la puissance de tous vos clics par x10 en permanence.' },
+            { id: 'p_prod1', name: 'Flux Taurine I',         icon: '⚡', cost: 10,    desc: 'Multiplie toute votre production globale par x5 en permanence.' },
+            { id: 'p_gold',  name: 'Aimant à Promos',        icon: '🌟', cost: 25,    desc: 'Les Canettes Dorées donnent x3 récompenses.' },
+            { id: 'p_prod2', name: 'Flux Taurine II',        icon: '🌌', cost: 100,   desc: 'Multiplie toute votre production globale par x20 en permanence.' },
+            { id: 'p_prod3', name: 'Singularité Kong',       icon: '👑', cost: 1000,  desc: 'Multiplie toute votre production globale par x100 en permanence.' },
+            { id: 'p_prod4', name: 'Ascension Quintillion',  icon: '💎', cost: 25000, desc: 'Multiplie toute votre production globale par x1 000 en permanence !' }
+        ];
+
+        // BOUTIQUE DE PERSONNALISATION : 7 THÈMES
+        const THEMES_DATA = [
+            { id: 'classic',   name: 'Classique',            icon: '🔵', cost: 0,       desc: 'Sombre industriel & bleu électrique.' },
+            { id: 'pixel',     name: 'Pixel Art 8-Bit',      icon: '👾', cost: 5000,    desc: 'Police rétro, bordures nettes et scanlines CRT.' },
+            { id: 'cyberpunk', name: 'Néon Cyberpunk',       icon: '🌆', cost: 50000,   desc: 'Rose néon, cyan brillant et grille synthwave.' },
+            { id: 'jungle',    name: 'Jungle Kong',          icon: '🌴', cost: 250000,  desc: 'Vert émeraude profond, accents bois & or.' },
+            { id: 'discount',  name: 'Supermarché Discount', icon: '🏷️', cost: 2e6,     desc: 'Bleu, jaune et rouge vifs façon prospectus.' },
+            { id: 'vip',       name: 'VIP Or & Luxe',        icon: '💎', cost: 5e7,     desc: 'Noir obsidienne et finitions dorées prestigieuses.' },
+            { id: 'cosmos',    name: 'Cosmos & Galaxie',     icon: '🌌', cost: 1e9,     desc: 'Fond étoilé profond et plasma violet.' }
+        ];
+
+        // BOUTIQUE DE PERSONNALISATION : 6 ACCESSOIRES SVG CUMULABLES
+        const ACCESSORIES_DATA = [
+            { id: 'glasses', name: 'Lunettes de Soleil', icon: '🕶️', cost: 2500,    desc: 'Le style ultime sur votre canette.' },
+            { id: 'cap',     name: 'Casquette Street',   icon: '🧢', cost: 25000,   desc: 'Look urbain Kong Strong.' },
+            { id: 'aura',    name: 'Aura Électrique',    icon: '⚡', cost: 250000,  desc: 'Une aura énergétique animée autour de la canette.' },
+            { id: 'wings',   name: 'Ailes de Feu',       icon: '🔥', cost: 5e6,     desc: 'Des ailes enflammées déployées derrière la canette.' },
+            { id: 'crown',   name: 'Couronne Royale',    icon: '👑', cost: 1e8,     desc: 'Le symbole suprême de la royauté taurinique.' },
+            { id: 'halo',    name: 'Halo Cosmique',      icon: '🌌', cost: 5e9,     desc: 'Un halo stellaire flottant au-dessus de la canette.' }
+        ];
+
+        // BOUTIQUE DE PERSONNALISATION : 3 EFFETS D'AMBIANCE
+        const EFFECTS_DATA = [
+            { id: 'particles', name: 'Particules Flottantes',   icon: '✨', cost: 10000,  desc: 'Votre curseur et vos clics libèrent des étincelles.' },
+            { id: 'bubbles',   name: 'Pluie de Bulles Caféine', icon: '🫧', cost: 100000, desc: 'Des bulles pétillantes remontent en arrière-plan.' },
+            { id: 'lightning', name: 'Éclairs d’Énergie',       icon: '⚡', cost: 1e6,    desc: 'Des éclairs d’énergie crépitent aléatoirement.' }
+        ];
+
+        // 42 SUCCÈS CATÉGORISÉS (+3% DE PRODUCTION GLOBALE CHACUN)
+        const ACHIEVEMENTS_DATA = [
+            // Clics
+            { id: 'cl_1',     cat: 'Clics', name: 'Première Gorgée',       icon: '🥤', desc: 'Cliquer 1 fois.', check: s => s.totalClicks >= 1 },
+            { id: 'cl_100',   cat: 'Clics', name: 'Doigt Électrique',      icon: '⚡', desc: 'Atteindre 100 clics.', check: s => s.totalClicks >= 100 },
+            { id: 'cl_1k',    cat: 'Clics', name: 'Cliqueur Frénétique',   icon: '👆', desc: 'Atteindre 1 000 clics.', check: s => s.totalClicks >= 1000 },
+            { id: 'cl_5k',    cat: 'Clics', name: 'Souris en Fusion',      icon: '🔥', desc: 'Atteindre 5 000 clics.', check: s => s.totalClicks >= 5000 },
+            { id: 'cl_25k',   cat: 'Clics', name: 'Légende du Clic',       icon: '🏆', desc: 'Atteindre 25 000 clics.', check: s => s.totalClicks >= 25000 },
+            // Paliers Échelle Longue jusqu'au Quintillion (10^30)
+            { id: 'gc_1k',    cat: 'Objectif Quintillion', name: 'Pack Familial',        icon: '📦', desc: '1 000 canettes cumulées.', check: s => s.totalCansEver >= 1e3 },
+            { id: 'gc_1m',    cat: 'Objectif Quintillion', name: 'Millionnaire Kong',    icon: '💰', desc: '1 Million (10⁶) de canettes.', check: s => s.totalCansEver >= 1e6 },
+            { id: 'gc_1md',   cat: 'Objectif Quintillion', name: 'Milliardaire',         icon: '🌍', desc: '1 Milliard (10⁹) de canettes.', check: s => s.totalCansEver >= 1e9 },
+            { id: 'gc_1b',    cat: 'Objectif Quintillion', name: 'Billionnaire',         icon: '🛰️', desc: '1 Billion (10¹²) de canettes.', check: s => s.totalCansEver >= 1e12 },
+            { id: 'gc_1bd',   cat: 'Objectif Quintillion', name: 'Maître Billiard',      icon: '☀️', desc: '1 Billiard (10¹⁵) de canettes.', check: s => s.totalCansEver >= 1e15 },
+            { id: 'gc_1t',    cat: 'Objectif Quintillion', name: 'Seigneur Trillion',    icon: '🔥', desc: '1 Trillion (10¹⁸) de canettes.', check: s => s.totalCansEver >= 1e18 },
+            { id: 'gc_1td',   cat: 'Objectif Quintillion', name: 'Empereur Trilliard',   icon: '🌠', desc: '1 Trilliard (10²¹) de canettes.', check: s => s.totalCansEver >= 1e21 },
+            { id: 'gc_1q',    cat: 'Objectif Quintillion', name: 'Entité Quadrillion',   icon: '🕳️', desc: '1 Quadrillion (10²⁴) de canettes.', check: s => s.totalCansEver >= 1e24 },
+            { id: 'gc_1qd',   cat: 'Objectif Quintillion', name: 'Archonte Quadrilliard',icon: '⏳', desc: '1 Quadrilliard (10²⁷) de canettes.', check: s => s.totalCansEver >= 1e27 },
+            { id: 'gc_1qi',   cat: 'Objectif Quintillion', name: 'DIEU DU QUINTILLION',  icon: '👑', desc: 'Atteindre 1 Quintillion (10³⁰) !', check: s => s.totalCansEver >= 1e30 },
+            // CPS
+            { id: 'cps_10',   cat: 'Production', name: 'Petit Débit',         icon: '⏱️', desc: 'Atteindre 10 canettes/sec.', check: () => getTotalCps() >= 10 },
+            { id: 'cps_1k',   cat: 'Production', name: 'Torrent de Taurine',  icon: '🌊', desc: 'Atteindre 1 000 canettes/sec.', check: () => getTotalCps() >= 1e3 },
+            { id: 'cps_1m',   cat: 'Production', name: 'Tsunami Énergisant',  icon: '⚡', desc: 'Atteindre 1 M canettes/sec.', check: () => getTotalCps() >= 1e6 },
+            { id: 'cps_1b',   cat: 'Production', name: 'Hyper-Flux Billion',  icon: '🚀', desc: 'Atteindre 1 B canettes/sec.', check: () => getTotalCps() >= 1e12 },
+            { id: 'cps_1t',   cat: 'Production', name: 'Flux Trillionnaire',  icon: '🌌', desc: 'Atteindre 1 T canettes/sec.', check: () => getTotalCps() >= 1e18 },
+            // Générateurs
+            { id: 'gen_100',  cat: 'Logistique', name: 'Grosse Flotte',          icon: '🚚', desc: 'Posséder 100 générateurs.', check: s => getTotalGenerators(s) >= 100 },
+            { id: 'gen_500',  cat: 'Logistique', name: 'Méga-Logistique',        icon: '🏭', desc: 'Posséder 500 générateurs.', check: s => getTotalGenerators(s) >= 500 },
+            { id: 'gen_dyson',cat: 'Logistique', name: 'Énergie Solaire',        icon: '☀️', desc: 'Posséder une Sphère de Dyson.', check: s => (s.generators.dyson || 0) >= 1 },
+            { id: 'gen_bh',   cat: 'Logistique', name: 'Horizon des Événements', icon: '🕳️', desc: 'Posséder un Trou Noir de Caféine.', check: s => (s.generators.blackhole || 0) >= 1 },
+            { id: 'gen_mv',   cat: 'Logistique', name: 'Maître du Multivers',    icon: '🌌', desc: 'Posséder un Multivers Infini.', check: s => (s.generators.multiverse || 0) >= 1 },
+            // Saveurs
+            { id: 'flv_3',    cat: 'Saveurs', name: 'Dégustateur',         icon: '🥫', desc: 'Débloquer 3 saveurs dans une manche.', check: s => s.unlockedFlavors.length >= 3 },
+            { id: 'flv_5',    cat: 'Saveurs', name: 'Connaisseur',         icon: '🎨', desc: 'Débloquer 5 saveurs dans une manche.', check: s => s.unlockedFlavors.length >= 5 },
+            { id: 'flv_8',    cat: 'Saveurs', name: 'Arc-en-Ciel Taurine', icon: '🌈', desc: 'Débloquer les 8 saveurs dans une manche.', check: s => s.unlockedFlavors.length >= 8 },
+            // Canettes Dorées & Surcharges
+            { id: 'gld_1',    cat: 'Événements', name: 'Chasseur de Promos',icon: '🌟', desc: 'Attraper 1 Canette Dorée.', check: s => s.goldenClicked >= 1 },
+            { id: 'gld_5',    cat: 'Événements', name: 'Œil de Lynx',       icon: '👀', desc: 'Attraper 5 Canettes Dorées.', check: s => s.goldenClicked >= 5 },
+            { id: 'gld_20',   cat: 'Événements', name: 'Aimant à Promos',   icon: '🧲', desc: 'Attraper 20 Canettes Dorées.', check: s => s.goldenClicked >= 20 },
+            { id: 'fev_1',    cat: 'Événements', name: 'Palpitations !',    icon: '🔥', desc: 'Déclencher 1 Surcharge Caféine.', check: s => s.feversTriggered >= 1 },
+            { id: 'fev_10',   cat: 'Événements', name: 'Sous Haute Tension',icon: '⚡', desc: 'Déclencher 10 Surcharges Caféine.', check: s => s.feversTriggered >= 10 },
+            { id: 'fev_50',   cat: 'Événements', name: 'Cœur de Réacteur',  icon: '💥', desc: 'Déclencher 50 Surcharges Caféine.', check: s => s.feversTriggered >= 50 },
+            // Prestige
+            { id: 'pr_1',     cat: 'Ascension', name: 'Première Ascension', icon: '🌌', desc: 'Effectuer 1 Prestige.', check: s => s.prestiges >= 1 },
+            { id: 'pr_3',     cat: 'Ascension', name: 'Cycle Éternel',      icon: '♾️', desc: 'Effectuer 3 Prestiges.', check: s => s.prestiges >= 3 },
+            { id: 'pr_5',     cat: 'Ascension', name: 'Transcendance',      icon: '✨', desc: 'Effectuer 5 Prestiges.', check: s => s.prestiges >= 5 },
+            { id: 'pr_10',    cat: 'Ascension', name: 'Entité Cosmique',    icon: '👁️', desc: 'Effectuer 10 Prestiges.', check: s => s.prestiges >= 10 },
+            // Boutique
+            { id: 'sh_th1',   cat: 'Boutique', name: 'Relooking',            icon: '🖥️', desc: 'Acheter 1 thème de site.', check: s => s.ownedThemes.length >= 2 },
+            { id: 'sh_th4',   cat: 'Boutique', name: 'Architecte Web',       icon: '🎨', desc: 'Acheter 4 thèmes de site.', check: s => s.ownedThemes.length >= 5 },
+            { id: 'sh_acc1',  cat: 'Boutique', name: 'Touche de Style',      icon: '🕶️', desc: 'Acheter 1 accessoire de canette.', check: s => s.ownedAccessories.length >= 1 },
+            { id: 'sh_all',   cat: 'Boutique', name: 'Collectionneur Ultime',icon: '💎', desc: 'Posséder toute la boutique !', check: s => s.ownedThemes.length >= THEMES_DATA.length && s.ownedAccessories.length >= ACCESSORIES_DATA.length && s.ownedEffects.length >= EFFECTS_DATA.length }
+        ];
+
+        // =========================================================================
+        // 2. ÉTAT DU JEU
+        // =========================================================================
+        function getDefaultState() {
+            const gens = {};
+            GENERATORS_DATA.forEach(g => gens[g.id] = 0);
+            return {
+                cans: 0,
+                totalCansRun: 0,
+                totalCansEver: 0,
+                totalClicks: 0,
+                generators: gens,
+                upgrades: [],
+                unlockedFlavors: ['original'],
+                activeFlavor: 'original',
+                // Prestige (conservé)
+                crystals: 0,
+                prestiges: 0,
+                prestigeUpgrades: [],
+                // Boutique (conservée)
+                ownedThemes: ['classic'],
+                activeTheme: 'classic',
+                ownedAccessories: [],
+                activeAccessories: [],
+                ownedEffects: [],
+                activeEffects: [],
+                // Succès & Stats (conservés)
+                achievements: [],
+                feversTriggered: 0,
+                goldenClicked: 0,
+                victoryShown: false,
+                soundEnabled: true,
+                buyMode: '1'
+            };
+        }
+
+        let state = getDefaultState();
+        let feverCharge = 0;
+        let feverActive = false;
+        let feverTimeLeft = 0;
+        let frenzyActive = false;
+        let frenzyTimeLeft = 0;
+        let activeTab = 'generators';
+
+        // =========================================================================
+        // 3. AUDIO SYNTHÉTISÉ (WEB AUDIO API)
+        // =========================================================================
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!state.soundEnabled) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playClickSound() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.05);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.06);
+        }
+
+        function playToneSequence(freqs, type = 'sine', dur = 0.14) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            freqs.forEach((f, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(f, now + i * 0.06);
+                gain.gain.setValueAtTime(0.12, now + i * 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + dur);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + dur + 0.02);
+            });
+        }
+
+        // =========================================================================
+        // 4. FORMATAGE ÉCHELLE LONGUE FRANÇAISE (JUSQU'AU QUINTILLION 10^30+)
+        // =========================================================================
+        const LONG_SCALE_SHORT = ['', 'k', 'M', 'Md', 'B', 'Bd', 'T', 'Td', 'Q', 'Qd', 'Qi', 'Qid', 'Sx', 'Sxd', 'Sp'];
+        const LONG_SCALE_FULL  = ['', 'Mille', 'Millions', 'Milliards', 'Billions', 'Billiards', 'Trillions', 'Trilliards', 'Quadrillions', 'Quadrilliards', 'Quintillions', 'Quintilliards', 'Sextillions', 'Sextilliards', 'Septillions'];
+
+        // Format compact pour les boutons, prix et stats
+        function formatNumber(n) {
+            if (!isFinite(n) || n < 0) return '0';
+            if (n < 1000) return n < 10 && n % 1 !== 0 ? n.toFixed(1).replace('.', ',') : Math.floor(n).toLocaleString('fr-FR');
+            const tier = Math.floor(Math.log10(Math.abs(n)) / 3);
+            if (tier >= LONG_SCALE_SHORT.length) return n.toExponential(2);
+            const scaled = n / Math.pow(10, tier * 3);
+            const decimals = scaled < 10 ? 2 : scaled < 100 ? 1 : 0;
+            return scaled.toFixed(decimals).replace('.', ',') + ' ' + LONG_SCALE_SHORT[tier];
+        }
+
+        // Format spécial temps réel 60 FPS pour le grand compteur global en haut
+        function formatGlobalCans(n) {
+            if (!isFinite(n) || n <= 0) return '0';
+            if (n < 1e6) {
+                return Math.floor(n).toLocaleString('fr-FR');
+            }
+            const tier = Math.floor(Math.log10(n) / 3);
+            if (tier >= LONG_SCALE_FULL.length) return n.toExponential(3);
+            const scaled = n / Math.pow(10, tier * 3);
+            return scaled.toFixed(3).replace('.', ',') + ' ' + LONG_SCALE_FULL[tier];
+        }
+
+        function getTotalGenerators(s = state) {
+            return Object.values(s.generators).reduce((a, b) => a + b, 0);
+        }
+
+        function getFlavorBonusPct() {
+            let pct = 0;
+            state.unlockedFlavors.forEach(fid => {
+                const f = FLAVORS_DATA.find(x => x.id === fid);
+                if (f) pct += f.bonusPct;
+            });
+            return pct;
+        }
+
+        function getFeverMultiplier() {
+            if (state.upgrades.includes('f3')) return 12;
+            if (state.upgrades.includes('f2')) return 6;
+            return 3;
+        }
+
+        function getFeverDuration() {
+            return state.upgrades.includes('f1') ? 15 : 10;
+        }
+
+        function getGlobalMultiplier() {
+            let mult = 1;
+            mult *= (1 + state.crystals * 0.25); // +25% par Cristal de Taurine
+            mult *= (1 + state.achievements.length * 0.03); // +3% par Succès
+            mult *= (1 + getFlavorBonusPct() / 100); // Bonus cumulé des saveurs de la manche
+
+            const genBlocks = Math.floor(getTotalGenerators() / 10);
+            if (state.upgrades.includes('syn1')) mult *= (1 + genBlocks * 0.02);
+            if (state.upgrades.includes('syn2')) mult *= (1 + genBlocks * 0.05);
+
+            if (state.prestigeUpgrades.includes('p_prod1')) mult *= 5;
+            if (state.prestigeUpgrades.includes('p_prod2')) mult *= 20;
+            if (state.prestigeUpgrades.includes('p_prod3')) mult *= 100;
+            if (state.prestigeUpgrades.includes('p_prod4')) mult *= 1000;
+
+            if (feverActive) mult *= getFeverMultiplier();
+            if (frenzyActive) mult *= 7;
+            return mult;
+        }
+
+        function getGeneratorCps(genId) {
+            const g = GENERATORS_DATA.find(x => x.id === genId);
+            let cps = g.baseCps;
+            UPGRADES_DATA.forEach(u => {
+                if (u.type === 'genMult' && u.genId === genId && state.upgrades.includes(u.id)) {
+                    cps *= u.val;
+                }
+            });
+            return cps * getGlobalMultiplier();
+        }
+
+        function getTotalCps() {
+            let total = 0;
+            GENERATORS_DATA.forEach(g => {
+                total += (state.generators[g.id] || 0) * getGeneratorCps(g.id);
+            });
+            return total;
+        }
+
+        function getCpc() {
+            let base = 1;
+            let cpsPct = 0;
+            UPGRADES_DATA.forEach(u => {
+                if (state.upgrades.includes(u.id)) {
+                    if (u.type === 'clickMult') base *= u.val;
+                    if (u.type === 'clickCps') cpsPct += u.val;
+                }
+            });
+            if (state.prestigeUpgrades.includes('p_click')) base *= 10;
+            return (base * getGlobalMultiplier()) + (getTotalCps() * cpsPct);
+        }
+
+        function getGeneratorCost(genData, owned, amount) {
+            const rate = 1.15;
+            if (amount === 1) return Math.floor(genData.baseCost * Math.pow(rate, owned));
+            const first = genData.baseCost * Math.pow(rate, owned);
+            return Math.floor(first * (Math.pow(rate, amount) - 1) / (rate - 1));
+        }
+
+        function getMaxAffordable(genData, owned, cans) {
+            const rate = 1.15;
+            const first = genData.baseCost * Math.pow(rate, owned);
+            if (cans < first) return 0;
+            return Math.max(0, Math.floor(Math.log((cans * (rate - 1)) / first + 1) / Math.log(rate)));
+        }
+
+        function getPotentialPrestigeCrystals() {
+            if (state.totalCansRun < PRESTIGE_THRESHOLD) return 0;
+            return Math.floor(Math.pow(state.totalCansRun / PRESTIGE_THRESHOLD, 0.38) * 4);
+        }
+
+        // =========================================================================
+        // 5. VISUELS : THÈMES, SAVEURS SVG, ACCESSOIRES SVG, AMBIANCE
+        // =========================================================================
+        function applyTheme(themeId) {
+            THEMES_DATA.forEach(t => document.body.classList.remove('theme-' + t.id));
+            document.body.classList.add('theme-' + themeId);
+        }
+
+        function applyFlavorVisuals(flavorId) {
+            const f = FLAVORS_DATA.find(x => x.id === flavorId) || FLAVORS_DATA[0];
+            const c = f.colors;
+            document.getElementById('grad-stop-1').setAttribute('stop-color', c.b1);
+            document.getElementById('grad-stop-2').setAttribute('stop-color', c.b2);
+            document.getElementById('grad-stop-3').setAttribute('stop-color', c.b3);
+            document.getElementById('grad-stop-4').setAttribute('stop-color', c.b2);
+            document.getElementById('grad-stop-5').setAttribute('stop-color', c.b1);
+            document.getElementById('accent-stop-1').setAttribute('stop-color', c.a1);
+            document.getElementById('accent-stop-2').setAttribute('stop-color', c.a2);
+            document.getElementById('can-text-strong').setAttribute('fill', c.strong);
+            document.getElementById('can-flavor-label').textContent = f.name.toUpperCase();
+            document.getElementById('can-flavor-label').setAttribute('fill', c.badge);
+            document.getElementById('can-ambient-glow').style.background = `radial-gradient(circle at 50% 45%, ${c.glow}, transparent 65%)`;
+        }
+
+        function applyAccessoriesVisuals() {
+            ACCESSORIES_DATA.forEach(acc => {
+                const el = document.getElementById('acc-svg-' + acc.id);
+                if (el) {
+                    if (state.activeAccessories.includes(acc.id)) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+        }
+
+        function spawnFloatingText(x, y, text, color = '#ffd60a') {
+            const el = document.createElement('div');
+            el.className = 'floating-text text-base sm:text-lg';
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.color = color;
+            el.textContent = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 860);
+        }
+
+        function spawnParticles(x, y, extra = false) {
+            const count = extra ? 10 : 5;
+            const symbols = extra ? ['✨', '⚡', '🫧', '🌟'] : ['⚡', '🫧', '✨'];
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle text-xs sm:text-sm';
+                p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 35 + Math.random() * 65;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist - 25 + 'px');
+                p.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 730);
+            }
+        }
+
+        function showToast(title, message, icon = '⚡', borderClass = 'border-amber-400/70') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-enter pointer-events-auto bg-[#111827]/95 backdrop-blur-md border ${borderClass} rounded-xl p-3 shadow-2xl flex items-start gap-2.5`;
+            toast.innerHTML = `
+                <div class="text-xl leading-none mt-0.5">${icon}</div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-tech font-bold text-xs text-amber-300 uppercase tracking-wide">${title}</div>
+                    <div class="text-xs text-slate-200 mt-0.5">${message}</div>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(30px)';
+                setTimeout(() => toast.remove(), 320);
+            }, 3800);
+        }
+
+        // Effets d'ambiance : Pluie de Bulles Caféine & Éclairs d'Énergie
+        setInterval(() => {
+            const layer = document.getElementById('ambient-rain-layer');
+            if (!layer || layer.children.length > 22) return;
+
+            if (state.activeEffects.includes('bubbles')) {
+                const b = document.createElement('div');
+                b.className = 'ambient-bubble';
+                const size = 10 + Math.random() * 18;
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                b.style.left = Math.random() * 98 + 'vw';
+                const dur = 4 + Math.random() * 4;
+                b.style.animationDuration = dur + 's';
+                layer.appendChild(b);
+                setTimeout(() => b.remove(), dur * 1000);
+            }
+
+            if (state.activeEffects.includes('lightning') && Math.random() < 0.45) {
+                const bolt = document.createElement('div');
+                bolt.className = 'ambient-bolt';
+                bolt.textContent = '⚡';
+                bolt.style.left = (5 + Math.random() * 90) + 'vw';
+                bolt.style.top = (10 + Math.random() * 80) + 'vh';
+                layer.appendChild(bolt);
+                setTimeout(() => bolt.remove(), 680);
+            }
+        }, 420);
+
+        // Effet d'ambiance : Particules Flottantes sur la souris
+        let lastSparkTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (!state.activeEffects.includes('particles')) return;
+            const now = performance.now();
+            if (now - lastSparkTime < 55) return;
+            lastSparkTime = now;
+            const p = document.createElement('div');
+            p.className = 'particle text-[10px]';
+            p.textContent = '✨';
+            p.style.left = e.clientX + 'px';
+            p.style.top = e.clientY + 'px';
+            p.style.setProperty('--tx', (Math.random() * 30 - 15) + 'px');
+            p.style.setProperty('--ty', (Math.random() * 30 - 15) + 'px');
+            p.style.setProperty('--rot', '90deg');
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 650);
+        });
+
+        // =========================================================================
+        // 6. ACTIONS DU JOUEUR
+        // =========================================================================
+        function handleCanClick(e) {
+            const gain = getCpc();
+            state.cans += gain;
+            state.totalCansRun += gain;
+            state.totalCansEver += gain;
+            state.totalClicks += 1;
+
+            const btn = document.getElementById('can-button');
+            btn.classList.remove('can-clicked');
+            void btn.offsetWidth;
+            btn.classList.add('can-clicked');
+            setTimeout(() => btn.classList.remove('can-clicked'), 90);
+
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX || (rect.left + rect.width / 2);
+            const y = e.clientY || (rect.top + rect.height / 2);
+
+            spawnFloatingText(x, y - 10, '+' + formatNumber(gain), feverActive ? '#ff1e38' : '#ffd60a');
+            spawnParticles(x, y, state.activeEffects.includes('particles'));
+            playClickSound();
+
+            if (!feverActive) {
+                feverCharge = Math.min(100, feverCharge + 6.5);
+                if (feverCharge >= 100) activateFever();
+            }
+
+            checkVictoryAndAchievements();
+            updateUI();
+        }
+
+        function activateFever() {
+            feverActive = true;
+            feverTimeLeft = getFeverDuration();
+            feverCharge = 100;
+            state.feversTriggered += 1;
+            document.getElementById('click-panel').classList.add('fever-active');
+            playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
+            showToast('SURCHARGE CAFÉINE !', `Production x${getFeverMultiplier()} pendant ${feverTimeLeft}s !`, '🔥', 'border-red-500');
+            checkVictoryAndAchievements();
+        }
+
+        function buyGenerator(genId) {
+            const g = GENERATORS_DATA.find(x => x.id === genId);
+            const owned = state.generators[genId] || 0;
+            const qty = state.buyMode === 'MAX' ? getMaxAffordable(g, owned, state.cans) : parseInt(state.buyMode, 10);
+            if (qty <= 0) return;
+            const cost = getGeneratorCost(g, owned, qty);
+            if (state.cans < cost) return;
+
+            state.cans -= cost;
+            state.generators[genId] = owned + qty;
+            playToneSequence([440, 660], 'sine', 0.1);
+            checkVictoryAndAchievements();
+            renderActiveTab();
+            updateUI();
+        }
+
+        function buyUpgrade(uid) {
+            const u = UPGRADES_DATA.find(x => x.id === uid);
+            if (!u || state.upgrades.includes(uid) || state.cans < u.cost) return;
+            state.cans -= u.cost;
+            state.upgrades.push(uid);
+            playToneSequence([500, 750], 'sine', 0.12);
+            checkVictoryAndAchievements();
+            renderActiveTab();
+            updateUI();
+        }
+
+        function buyOrSelectFlavor(fid) {
+            const f = FLAVORS_DATA.find(x => x.id === fid);
+            if (!f) return;
+            if (state.unlockedFlavors.includes(fid)) {
+                state.activeFlavor = fid;
+                applyFlavorVisuals(fid);
+                playToneSequence([520], 'sine', 0.08);
+                renderFlavors();
+                return;
+            }
+            if (state.cans < f.cost) return;
+            state.cans -= f.cost;
+            state.unlockedFlavors.push(fid);
+            state.activeFlavor = fid;
+            applyFlavorVisuals(fid);
+            playToneSequence([523, 659, 784], 'triangle', 0.14);
+            showToast('Saveur débloquée !', `${f.name} (+${f.bonusPct}% prod.) équipée !`, '🥫', 'border-sky-400');
+            checkVictoryAndAchievements();
+            renderFlavors();
+            updateUI();
+        }
+
+        function buyPrestigeUpgrade(pid) {
+            const u = PRESTIGE_UPGRADES.find(x => x.id === pid);
+            if (!u || state.prestigeUpgrades.includes(pid) || state.crystals < u.cost) return;
+            state.crystals -= u.cost;
+            state.prestigeUpgrades.push(pid);
+            playToneSequence([587, 880, 1174], 'triangle', 0.16);
+            showToast('Amélioration d’Ascension !', `${u.name} activée en permanence !`, u.icon, 'border-purple-400');
+            renderPrestige();
+            updateUI();
+        }
+
+        function doPrestige() {
+            const gain = getPotentialPrestigeCrystals();
+            if (gain <= 0) return;
+
+            openModal(
+                '🌌 Confirmer l’Ascension Taurine ?',
+                `Vous allez recevoir +${formatNumber(gain)} Cristaux de Taurine (+${formatNumber(gain * 25)}% de production permanente).\n\n⚠️ ATTENTION : Vous allez perdre vos canettes en stock, vos générateurs, vos boosts classiques ET TOUTES VOS COULEURS / SAVEURS DE CANETTE acquises (retour à "Classique Original").\n\n✅ Conservés : Compteur 1 Quintillion, Succès, Cristaux de Taurine, Thèmes & Accessoires de la Boutique.`,
+                () => {
+                    const keep = {
+                        totalCansEver: state.totalCansEver,
+                        totalClicks: state.totalClicks,
+                        crystals: state.crystals + gain,
+                        prestiges: state.prestiges + 1,
+                        prestigeUpgrades: [...state.prestigeUpgrades],
+                        ownedThemes: [...state.ownedThemes],
+                        activeTheme: state.activeTheme,
+                        ownedAccessories: [...state.ownedAccessories],
+                        activeAccessories: [...state.activeAccessories],
+                        ownedEffects: [...state.ownedEffects],
+                        activeEffects: [...state.activeEffects],
+                        achievements: [...state.achievements],
+                        feversTriggered: state.feversTriggered,
+                        goldenClicked: state.goldenClicked,
+                        victoryShown: state.victoryShown,
+                        soundEnabled: state.soundEnabled,
+                        buyMode: state.buyMode
+                    };
+                    state = Object.assign(getDefaultState(), keep);
+
+                    if (state.prestigeUpgrades.includes('p_start')) {
+                        state.cans = 2500;
+                        state.totalCansRun = 2500;
+                        state.generators.coin = 10;
+                    }
+
+                    feverCharge = 0; feverActive = false; frenzyActive = false;
+                    document.getElementById('click-panel').classList.remove('fever-active');
+                    applyFlavorVisuals('original'); // Retour forcé à Classique Original !
+                    playToneSequence([392, 523, 659, 784, 1046], 'triangle', 0.22);
+                    showToast('Ascension Réussie !', `+${formatNumber(gain)} Cristaux de Taurine ! Saveurs réinitialisées.`, '🌌', 'border-purple-400');
+                    checkVictoryAndAchievements();
+                    saveGame(false);
+                    renderActiveTab();
+                    updateUI();
+                }
+            );
+        }
+
+        // Actions Boutique (Thèmes, Accessoires, Effets)
+        function handleThemeAction(tid) {
+            const t = THEMES_DATA.find(x => x.id === tid);
+            if (!t) return;
+            if (!state.ownedThemes.includes(tid)) {
+                if (state.cans < t.cost) return;
+                state.cans -= t.cost;
+                state.ownedThemes.push(tid);
+                showToast('Thème acheté !', `${t.name} débloqué définitivement !`, t.icon, 'border-amber-400');
+            }
+            state.activeTheme = tid;
+            applyTheme(tid);
+            playToneSequence([523, 784], 'sine', 0.12);
+            checkVictoryAndAchievements();
+            renderShop();
+            updateUI();
+        }
+
+        function handleAccessoryAction(aid) {
+            const a = ACCESSORIES_DATA.find(x => x.id === aid);
+            if (!a) return;
+            if (!state.ownedAccessories.includes(aid)) {
+                if (state.cans < a.cost) return;
+                state.cans -= a.cost;
+                state.ownedAccessories.push(aid);
+                state.activeAccessories.push(aid);
+                showToast('Accessoire acheté !', `${a.name} équipé sur votre canette !`, a.icon, 'border-amber-400');
+            } else {
+                const idx = state.activeAccessories.indexOf(aid);
+                if (idx >= 0) state.activeAccessories.splice(idx, 1);
+                else state.activeAccessories.push(aid);
+            }
+            applyAccessoriesVisuals();
+            playToneSequence([600, 800], 'sine', 0.1);
+            checkVictoryAndAchievements();
+            renderShop();
+            updateUI();
+        }
+
+        function handleEffectAction(eid) {
+            const fx = EFFECTS_DATA.find(x => x.id === eid);
+            if (!fx) return;
+            if (!state.ownedEffects.includes(eid)) {
+                if (state.cans < fx.cost) return;
+                state.cans -= fx.cost;
+                state.ownedEffects.push(eid);
+                state.activeEffects.push(eid);
+                showToast('Effet d’ambiance acheté !', `${fx.name} activé !`, fx.icon, 'border-amber-400');
+            } else {
+                const idx = state.activeEffects.indexOf(eid);
+                if (idx >= 0) state.activeEffects.splice(idx, 1);
+                else state.activeEffects.push(eid);
+            }
+            playToneSequence([650, 900], 'sine', 0.1);
+            checkVictoryAndAchievements();
+            renderShop();
+            updateUI();
+        }
+
+        // =========================================================================
+        // 7. CANETTES DORÉES & SUCCÈS / VICTOIRE
+        // =========================================================================
+        function spawnGoldenCan() {
+            if (document.getElementById('golden-can-el')) return;
+            const el = document.createElement('button');
+            el.id = 'golden-can-el';
+            el.className = 'golden-can focus:outline-none p-1';
+            el.style.top = (18 + Math.random() * 58) + 'vh';
+            el.style.left = '-85px';
+            el.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <span class="bg-amber-400 text-slate-950 font-tech font-bold text-[10px] px-2 py-0.5 rounded-full shadow mb-1">PROMO FLASH !</span>
+                    <div class="w-12 h-16 rounded-xl bg-gradient-to-b from-yellow-200 via-amber-400 to-yellow-600 border-2 border-white flex flex-col items-center justify-center shadow-lg">
+                        <span class="text-xl">⚡</span>
+                        <span class="font-brand text-[8px] text-slate-950">GOLD</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(el);
+
+            let pos = -85;
+            const speed = 2.4 + Math.random() * 1.4;
+            const moveInt = setInterval(() => {
+                pos += speed;
+                el.style.left = pos + 'px';
+                if (pos > window.innerWidth + 100) { clearInterval(moveInt); el.remove(); }
+            }, 16);
+
+            el.addEventListener('click', (e) => {
+                clearInterval(moveInt);
+                el.remove();
+                state.goldenClicked += 1;
+                playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
+                const goldMult = state.prestigeUpgrades.includes('p_gold') ? 3 : 1;
+
+                if (Math.random() < 0.5) {
+                    frenzyActive = true;
+                    frenzyTimeLeft = 15 * (goldMult > 1 ? 2 : 1);
+                    showToast('🌟 FRÉNÉSIE TAURINE !', `Production x7 pendant ${frenzyTimeLeft}s !`, '🌟', 'border-amber-400');
+                } else {
+                    const bonus = Math.max(250, Math.floor((getTotalCps() * 45 + getCpc() * 35) * goldMult));
+                    state.cans += bonus;
+                    state.totalCansRun += bonus;
+                    state.totalCansEver += bonus;
+                    spawnFloatingText(e.clientX, e.clientY, '+' + formatNumber(bonus), '#ffd60a');
+                    showToast('🌟 JACKPOT PROMO !', `+${formatNumber(bonus)} canettes !`, '💰', 'border-amber-400');
+                }
+                checkVictoryAndAchievements();
+                updateUI();
+            });
+        }
+
+        function scheduleGoldenCan() {
+            const mult = state.upgrades.includes('g_freq') ? 0.65 : 1;
+            const delay = (40000 + Math.random() * 45000) * mult;
+            setTimeout(() => { spawnGoldenCan(); scheduleGoldenCan(); }, delay);
+        }
+
+        function checkVictoryAndAchievements() {
+            if (state.totalCansEver >= GOAL_QUINTILLION && !state.victoryShown) {
+                state.victoryShown = true;
+                const overlay = document.getElementById('victory-modal-overlay');
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                playToneSequence([523, 659, 784, 1046, 1318], 'triangle', 0.28);
+            }
+
+            let unlockedAny = false;
+            ACHIEVEMENTS_DATA.forEach(a => {
+                if (!state.achievements.includes(a.id) && a.check(state)) {
+                    state.achievements.push(a.id);
+                    unlockedAny = true;
+                    playToneSequence([587, 880], 'sine', 0.2);
+                    showToast('Succès Débloqué (+3%)', `${a.icon} ${a.name}`, '🏆', 'border-emerald-400');
+                }
+            });
+            if (unlockedAny && activeTab === 'achievements') renderAchievements();
+        }
+
+        // =========================================================================
+        // 8. RENDU DES ONGLETS & INTERFACE (60 FPS)
+        // =========================================================================
+        function renderGenerators() {
+            const container = document.getElementById('generators-list');
+            container.innerHTML = '';
+            GENERATORS_DATA.forEach(g => {
+                const owned = state.generators[g.id] || 0;
+                const qty = state.buyMode === 'MAX' ? Math.max(1, getMaxAffordable(g, owned, state.cans)) : parseInt(state.buyMode, 10);
+                const cost = getGeneratorCost(g, owned, qty);
+                const canAfford = state.cans >= cost && (state.buyMode !== 'MAX' || getMaxAffordable(g, owned, state.cans) > 0);
+                const eachCps = getGeneratorCps(g.id);
+
+                const btn = document.createElement('button');
+                btn.className = `theme-card w-full text-left p-2.5 flex items-center gap-3 ${canAfford ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed'}`;
+                btn.disabled = !canAfford;
+                btn.onclick = () => buyGenerator(g.id);
+                btn.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl bg-black/45 border border-slate-700 flex items-center justify-center text-2xl shrink-0">${g.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-tech font-bold text-xs sm:text-sm truncate">${g.name}</span>
+                            <span class="font-brand text-sm text-amber-400 shrink-0">${owned}</span>
+                        </div>
+                        <div class="text-[10px] truncate" style="color: var(--text-muted);">${g.desc}</div>
+                        <div class="flex items-center justify-between mt-1 text-xs font-tech">
+                            <span class="${canAfford ? 'text-emerald-400' : 'text-red-400'} font-bold">🥫 ${formatNumber(cost)} ${state.buyMode !== '1' ? `(x${qty})` : ''}</span>
+                            <span class="text-sky-300">+${formatNumber(eachCps)}/s</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderUpgrades() {
+            const container = document.getElementById('upgrades-list');
+            container.innerHTML = '';
+            document.getElementById('upgrades-counter').textContent = `${state.upgrades.length} / ${UPGRADES_DATA.length}`;
+            const available = UPGRADES_DATA.filter(u => !state.upgrades.includes(u.id) && u.req(state)).sort((a, b) => a.cost - b.cost);
+            document.getElementById('tab-upg-badge').textContent = available.length > 0 ? `(${available.length})` : '';
+
+            if (available.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-xs py-10" style="color: var(--text-muted);">Produisez plus de canettes et achetez des générateurs pour débloquer de nouvelles améliorations !</div>`;
+                return;
+            }
+            available.forEach(u => {
+                const canAfford = state.cans >= u.cost;
+                const btn = document.createElement('button');
+                btn.className = `theme-card w-full text-left p-2.5 flex items-center gap-3 ${canAfford ? 'cursor-pointer border-amber-400/60' : 'opacity-55 cursor-not-allowed'}`;
+                btn.disabled = !canAfford;
+                btn.onclick = () => buyUpgrade(u.id);
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-black/45 border border-slate-700 flex items-center justify-center text-xl shrink-0">${u.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-tech font-bold text-xs sm:text-sm truncate">${u.name}</span>
+                            <span class="font-tech font-bold text-xs ${canAfford ? 'text-emerald-400' : 'text-red-400'} shrink-0">🥫 ${formatNumber(u.cost)}</span>
+                        </div>
+                        <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${u.desc}</div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderFlavors() {
+            const container = document.getElementById('flavors-list');
+            container.innerHTML = '';
+            document.getElementById('flavors-counter').textContent = `${state.unlockedFlavors.length} / ${FLAVORS_DATA.length}`;
+
+            FLAVORS_DATA.forEach(f => {
+                const owned = state.unlockedFlavors.includes(f.id);
+                const active = state.activeFlavor === f.id;
+                const canAfford = state.cans >= f.cost;
+
+                const btn = document.createElement('button');
+                btn.className = `theme-card w-full text-left p-3 flex items-center gap-3 ${active ? 'border-amber-400 ring-1 ring-amber-400' : ''} ${(!owned && !canAfford) ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`;
+                btn.disabled = !owned && !canAfford;
+                btn.onclick = () => buyOrSelectFlavor(f.id);
+
+                btn.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl border border-white/25 shrink-0 shadow-inner" style="background: linear-gradient(135deg, ${f.colors.b2}, ${f.colors.a1});"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-tech font-bold text-sm truncate">${f.name}</span>
+                            <span class="text-[10px] font-tech font-bold px-2 py-0.5 rounded-full ${
+                                active ? 'bg-amber-400 text-slate-950' : owned ? 'bg-emerald-600 text-white' : canAfford ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+                            }">
+                                ${active ? 'ÉQUIPÉE' : owned ? 'CHOISIR' : '🥫 ' + formatNumber(f.cost)}
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-sky-300">${f.subtitle} • <strong>+${f.bonusPct}% prod.</strong></div>
+                        <div class="text-[10px] mt-0.5" style="color: var(--text-muted);">${f.desc}</div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderPrestige() {
+            const container = document.getElementById('prestige-upgrades-list');
+            container.innerHTML = '';
+            PRESTIGE_UPGRADES.forEach(u => {
+                const owned = state.prestigeUpgrades.includes(u.id);
+                const canAfford = state.crystals >= u.cost;
+                const btn = document.createElement('button');
+                btn.className = `theme-card w-full text-left p-3 flex items-center gap-3 ${owned ? 'border-emerald-500/60 bg-emerald-950/20' : canAfford ? 'cursor-pointer border-purple-400/70' : 'opacity-55 cursor-not-allowed'}`;
+                btn.disabled = owned || !canAfford;
+                btn.onclick = () => buyPrestigeUpgrade(u.id);
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-black/45 border border-purple-500/40 flex items-center justify-center text-xl shrink-0">${u.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-tech font-bold text-xs sm:text-sm">${u.name}</span>
+                            <span class="font-tech font-bold text-xs ${owned ? 'text-emerald-400' : canAfford ? 'text-amber-300' : 'text-slate-400'}">
+                                ${owned ? 'ACQUIS ✓' : '💎 ' + formatNumber(u.cost)}
+                            </span>
+                        </div>
+                        <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">${u.desc}</div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderShop() {
+            document.getElementById('shop-themes-count').textContent = `${state.ownedThemes.length}/${THEMES_DATA.length}`;
+            const thList = document.getElementById('shop-themes-list');
+            thList.innerHTML = '';
+            THEMES_DATA.forEach(t => {
+                const owned = state.ownedThemes.includes(t.id);
+                const active = state.activeTheme === t.id;
+                const canAfford = state.cans >= t.cost;
+                const btn = document.createElement('button');
+                btn.className = `theme-card p-3 text-left flex flex-col justify-between gap-2 ${active ? 'border-amber-400 ring-1 ring-amber-400' : ''} ${(!owned && !canAfford) ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`;
+                btn.disabled = !owned && !canAfford;
+                btn.onclick = () => handleThemeAction(t.id);
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-tech font-bold text-xs sm:text-sm">${t.icon} ${t.name}</span>
+                        <span class="text-[10px] font-tech font-bold px-2 py-0.5 rounded-full ${active ? 'bg-amber-400 text-slate-950' : owned ? 'bg-emerald-600 text-white' : 'bg-black/60 text-sky-300'}">
+                            ${active ? 'ACTIF' : owned ? 'ACTIVER' : '🥫 ' + formatNumber(t.cost)}
+                        </span>
+                    </div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${t.desc}</div>
+                `;
+                thList.appendChild(btn);
+            });
+
+            document.getElementById('shop-acc-count').textContent = `${state.ownedAccessories.length}/${ACCESSORIES_DATA.length}`;
+            const accList = document.getElementById('shop-accessories-list');
+            accList.innerHTML = '';
+            ACCESSORIES_DATA.forEach(a => {
+                const owned = state.ownedAccessories.includes(a.id);
+                const active = state.activeAccessories.includes(a.id);
+                const canAfford = state.cans >= a.cost;
+                const btn = document.createElement('button');
+                btn.className = `theme-card p-3 text-left flex flex-col justify-between gap-2 ${active ? 'border-emerald-400 ring-1 ring-emerald-400' : ''} ${(!owned && !canAfford) ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`;
+                btn.disabled = !owned && !canAfford;
+                btn.onclick = () => handleAccessoryAction(a.id);
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-tech font-bold text-xs sm:text-sm">${a.icon} ${a.name}</span>
+                        <span class="text-[10px] font-tech font-bold px-2 py-0.5 rounded-full ${active ? 'bg-emerald-500 text-slate-950' : owned ? 'bg-slate-700 text-white' : 'bg-black/60 text-sky-300'}">
+                            ${active ? 'ÉQUIPÉ' : owned ? 'ÉQUIPER' : '🥫 ' + formatNumber(a.cost)}
+                        </span>
+                    </div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${a.desc}</div>
+                `;
+                accList.appendChild(btn);
+            });
+
+            document.getElementById('shop-fx-count').textContent = `${state.ownedEffects.length}/${EFFECTS_DATA.length}`;
+            const fxList = document.getElementById('shop-effects-list');
+            fxList.innerHTML = '';
+            EFFECTS_DATA.forEach(fx => {
+                const owned = state.ownedEffects.includes(fx.id);
+                const active = state.activeEffects.includes(fx.id);
+                const canAfford = state.cans >= fx.cost;
+                const btn = document.createElement('button');
+                btn.className = `theme-card p-3 text-left flex flex-col justify-between gap-2 ${active ? 'border-emerald-400 ring-1 ring-emerald-400' : ''} ${(!owned && !canAfford) ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`;
+                btn.disabled = !owned && !canAfford;
+                btn.onclick = () => handleEffectAction(fx.id);
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-tech font-bold text-xs">${fx.icon} ${fx.name}</span>
+                        <span class="text-[10px] font-tech font-bold px-2 py-0.5 rounded-full ${active ? 'bg-emerald-500 text-slate-950' : owned ? 'bg-slate-700 text-white' : 'bg-black/60 text-sky-300'}">
+                            ${active ? 'ON' : owned ? 'OFF' : '🥫 ' + formatNumber(fx.cost)}
+                        </span>
+                    </div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${fx.desc}</div>
+                `;
+                fxList.appendChild(btn);
+            });
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements-list');
+            container.innerHTML = '';
+            const count = state.achievements.length;
+            const total = ACHIEVEMENTS_DATA.length;
+            document.getElementById('achievements-summary').textContent = `${count} / ${total} (+${count * 3}% prod.)`;
+            document.getElementById('achievements-progress-bar').style.width = `${(count / total) * 100}%`;
+
+            const categories = [...new Set(ACHIEVEMENTS_DATA.map(a => a.cat))];
+            categories.forEach(cat => {
+                const sec = document.createElement('div');
+                sec.innerHTML = `<h3 class="font-tech font-bold text-xs uppercase tracking-wider text-amber-400 mb-1.5">${cat}</h3>`;
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+                ACHIEVEMENTS_DATA.filter(a => a.cat === cat).forEach(a => {
+                    const unlocked = state.achievements.includes(a.id);
+                    const card = document.createElement('div');
+                    card.className = `p-2.5 rounded-xl border flex items-center gap-2.5 ${unlocked ? 'bg-emerald-950/35 border-emerald-500/50' : 'bg-black/35 border-slate-800 opacity-55'}`;
+                    card.innerHTML = `
+                        <div class="w-9 h-9 rounded-lg bg-black/50 border border-slate-700 flex items-center justify-center text-lg shrink-0">${unlocked ? a.icon : '🔒'}</div>
+                        <div class="min-w-0">
+                            <div class="font-tech font-bold text-xs ${unlocked ? 'text-emerald-300' : 'text-slate-400'} truncate">${a.name}</div>
+                            <div class="text-[10px]" style="color: var(--text-muted);">${a.desc}</div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                sec.appendChild(grid);
+                container.appendChild(sec);
+            });
+        }
+
+        function renderActiveTab() {
+            if (activeTab === 'generators') renderGenerators();
+            else if (activeTab === 'upgrades') renderUpgrades();
+            else if (activeTab === 'flavors') renderFlavors();
+            else if (activeTab === 'prestige') renderPrestige();
+            else if (activeTab === 'shop') renderShop();
+            else if (activeTab === 'achievements') renderAchievements();
+        }
+
+        function updateUI() {
+            const cps = getTotalCps();
+
+            // 1. GRAND COMPTEUR GLOBAL EN TEMPS RÉEL (60 FPS, ZÉRO DÉLAI)
+            document.getElementById('global-cans-text').textContent = formatGlobalCans(state.totalCansEver);
+            document.getElementById('global-cps-live').textContent = formatNumber(cps);
+
+            const logExp = state.totalCansEver <= 1 ? 0 : Math.log10(state.totalCansEver);
+            const logPct = Math.min(100, (logExp / 30) * 100);
+            document.getElementById('global-progress-bar').style.width = logPct + '%';
+            document.getElementById('global-pct-text').textContent = `${logPct.toFixed(2)}% (10^${Math.min(30, logExp).toFixed(1)})`;
+
+            if (state.totalCansEver >= GOAL_QUINTILLION) {
+                document.getElementById('victory-badge').classList.remove('hidden');
+            }
+
+            // 2. Stock & Stats
+            document.getElementById('cans-count').textContent = formatNumber(state.cans);
+            document.getElementById('cps-display').textContent = formatNumber(cps);
+            document.getElementById('cpc-display').textContent = formatNumber(getCpc());
+            document.getElementById('stat-run-cans').textContent = formatNumber(state.totalCansRun);
+            document.getElementById('stat-total-clicks').textContent = state.totalClicks.toLocaleString('fr-FR');
+            document.getElementById('stat-flavor-bonus').textContent = '+' + getFlavorBonusPct() + '%';
+
+            // 3. Header badges
+            document.getElementById('header-crystals').textContent = formatNumber(state.crystals);
+            document.getElementById('header-prestige-bonus').textContent = `+${formatNumber(state.crystals * 25)}%`;
+            document.getElementById('header-ach-count').textContent = state.achievements.length;
+            document.getElementById('header-ach-total').textContent = ACHIEVEMENTS_DATA.length;
+            document.getElementById('header-ach-bonus').textContent = state.achievements.length * 3;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+            // 4. Badge Boosts disponibles
+            const availUpg = UPGRADES_DATA.filter(u => !state.upgrades.includes(u.id) && u.req(state)).length;
+            document.getElementById('tab-upg-badge').textContent = availUpg > 0 ? `(${availUpg})` : '';
+
+            // 5. Prestige
+            document.getElementById('prestige-current').textContent = formatNumber(state.crystals);
+            const potCrystals = getPotentialPrestigeCrystals();
+            document.getElementById('prestige-gain').textContent = `+${formatNumber(potCrystals)}`;
+            const btnPr = document.getElementById('btn-prestige');
+            btnPr.disabled = potCrystals <= 0;
+            btnPr.textContent = potCrystals > 0 ? `LANCER L'ASCENSION (+${formatNumber(potCrystals)} 💎)` : 'ATTEINDRE 1M DANS LA MANCHE';
+
+            // 6. Fever & Frenzy
+            document.getElementById('fever-bar').style.width = `${Math.min(100, feverCharge)}%`;
+            document.getElementById('fever-status-text').textContent = feverActive ? `ACTIF (${Math.ceil(feverTimeLeft)}s)` : `${Math.floor(feverCharge)}%`;
+            document.getElementById('fever-hint-text').innerHTML = `Cliquez vite pour déclencher <strong class="text-amber-400">x${getFeverMultiplier()} production</strong> pendant ${getFeverDuration()}s !`;
+
+            const bFever = document.getElementById('badge-fever');
+            if (feverActive) {
+                bFever.classList.remove('hidden');
+                document.getElementById('fever-mult-badge').textContent = getFeverMultiplier();
+                document.getElementById('fever-timer').textContent = Math.ceil(feverTimeLeft);
+            } else bFever.classList.add('hidden');
+
+            const bFrenzy = document.getElementById('badge-frenzy');
+            if (frenzyActive) {
+                bFrenzy.classList.remove('hidden');
+                document.getElementById('frenzy-timer').textContent = Math.ceil(frenzyTimeLeft);
+            } else bFrenzy.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 9. MODALES, SAUVEGARDE, EXPORT / IMPORT
+        // =========================================================================
+        let modalCb = null;
+        function openModal(title, msg, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerText = msg;
+            modalCb = onConfirm;
+            const ov = document.getElementById('modal-overlay');
+            ov.classList.remove('hidden'); ov.classList.add('flex');
+        }
+        function closeModal() {
+            const ov = document.getElementById('modal-overlay');
+            ov.classList.add('hidden'); ov.classList.remove('flex');
+            modalCb = null;
+        }
+
+        function saveGame(notify = false) {
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+                if (notify) showToast('Sauvegarde', 'Progression enregistrée !', '💾', 'border-sky-400');
+            } catch (e) { console.error(e); }
+        }
+
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                const def = getDefaultState();
+                state = Object.assign(def, parsed);
+                state.generators = Object.assign(def.generators, parsed.generators || {});
+            } catch (e) { state = getDefaultState(); }
+        }
+
+        // =========================================================================
+        // 10. BOUCLE DE JEU 60 FPS (VITESSE RÉELLE + RATTRAPAGE ARRIÈRE-PLAN)
+        // =========================================================================
+        let lastTick = performance.now();
+        let uiAccum = 0;
+
+        function gameLoop(now) {
+            const dt = Math.max(0, Math.min(3600, (now - lastTick) / 1000));
+            lastTick = now;
+
+            const prod = getTotalCps() * dt;
+            if (prod > 0) {
+                state.cans += prod;
+                state.totalCansRun += prod;
+                state.totalCansEver += prod;
+            }
+
+            if (feverActive) {
+                feverTimeLeft -= dt;
+                feverCharge = Math.max(0, (feverTimeLeft / getFeverDuration()) * 100);
+                if (feverTimeLeft <= 0) {
+                    feverActive = false;
+                    feverCharge = 0;
+                    document.getElementById('click-panel').classList.remove('fever-active');
+                }
+            } else if (feverCharge > 0) {
+                feverCharge = Math.max(0, feverCharge - 11 * dt);
+            }
+
+            if (frenzyActive) {
+                frenzyTimeLeft -= dt;
+                if (frenzyTimeLeft <= 0) frenzyActive = false;
+            }
+
+            // Mise à jour fluide du compteur global et des stats à chaque frame (60 FPS)
+            updateUI();
+
+            uiAccum += dt;
+            if (uiAccum >= 0.35) {
+                uiAccum = 0;
+                checkVictoryAndAchievements();
+                renderActiveTab();
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadGame();
+            applyTheme(state.activeTheme);
+            applyFlavorVisuals(state.activeFlavor);
+            applyAccessoriesVisuals();
+
+            document.getElementById('can-button').addEventListener('click', handleCanClick);
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeTab = btn.dataset.tab;
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white';
+                    });
+                    btn.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all theme-accent-bg shadow';
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                    document.getElementById('tab-' + activeTab).classList.remove('hidden');
+                    renderActiveTab();
+                });
+            });
+
+            document.querySelectorAll('.buy-mode-btn').forEach(btn => {
+                btn.className = btn.dataset.buy === state.buyMode
+                    ? 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg'
+                    : 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+                btn.addEventListener('click', () => {
+                    state.buyMode = btn.dataset.buy;
+                    document.querySelectorAll('.buy-mode-btn').forEach(b => b.className = 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white');
+                    btn.className = 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg';
+                    renderGenerators();
+                });
+            });
+
+            document.getElementById('btn-sound').addEventListener('click', () => {
+                state.soundEnabled = !state.soundEnabled;
+                updateUI();
+            });
+            document.getElementById('btn-save').addEventListener('click', () => saveGame(true));
+            document.getElementById('btn-prestige').addEventListener('click', doPrestige);
+
+            // Export / Import
+            const saveOv = document.getElementById('save-modal-overlay');
+            document.getElementById('btn-export-import').addEventListener('click', () => {
+                document.getElementById('save-code-area').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+                saveOv.classList.remove('hidden'); saveOv.classList.add('flex');
+            });
+            document.getElementById('save-modal-close').addEventListener('click', () => {
+                saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
+            });
+            document.getElementById('btn-copy-save').addEventListener('click', () => {
+                const ta = document.getElementById('save-code-area');
+                ta.select();
+                document.execCommand('copy');
+                showToast('Copié !', 'Code de sauvegarde copié dans le presse-papiers.', '📋', 'border-amber-400');
+            });
+            document.getElementById('btn-import-save').addEventListener('click', () => {
+                try {
+                    const code = document.getElementById('save-code-area').value.trim();
+                    const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+                    const def = getDefaultState();
+                    state = Object.assign(def, parsed);
+                    state.generators = Object.assign(def.generators, parsed.generators || {});
+                    applyTheme(state.activeTheme);
+                    applyFlavorVisuals(state.activeFlavor);
+                    applyAccessoriesVisuals();
+                    saveGame(false);
+                    renderActiveTab();
+                    updateUI();
+                    saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
+                    showToast('Import réussi !', 'Votre sauvegarde a été chargée.', '📥', 'border-emerald-400');
+                } catch (e) {
+                    showToast('Erreur', 'Code de sauvegarde invalide.', '❌', 'border-red-500');
+                }
+            });
+
+            // Reset complet
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                openModal(
+                    '🗑️ Réinitialisation Complète ?',
+                    'Attention : cela effacera TOUTE votre progression, y compris le compteur 1 Quintillion, vos Cristaux de Taurine, vos Succès et toute votre Boutique.',
+                    () => {
+                        localStorage.removeItem(SAVE_KEY);
+                        state = getDefaultState();
+                        feverCharge = 0; feverActive = false; frenzyActive = false;
+                        document.getElementById('click-panel').classList.remove('fever-active');
+                        applyTheme('classic');
+                        applyFlavorVisuals('original');
+                        applyAccessoriesVisuals();
+                        renderActiveTab();
+                        updateUI();
+                        showToast('Reset effectué', 'Nouvelle partie lancée !', '⚡', 'border-red-500');
+                    }
+                );
+            });
+
+            document.getElementById('modal-cancel').addEventListener('click', closeModal);
+            document.getElementById('modal-confirm').addEventListener('click', () => { if (modalCb) modalCb(); closeModal(); });
+            document.getElementById('victory-modal-close').addEventListener('click', () => {
+                const ov = document.getElementById('victory-modal-overlay');
+                ov.classList.add('hidden'); ov.classList.remove('flex');
+            });
+
+            renderActiveTab();
+            updateUI();
+            setInterval(() => saveGame(false), 15000);
+            scheduleGoldenCan();
+            lastTick = performance.now();
+            requestAnimationFrame(gameLoop);
+        });
+    })();
+    </script>
+</body>
+</html>
