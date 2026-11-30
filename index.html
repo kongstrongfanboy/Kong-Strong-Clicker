@@ -671,7 +671,7 @@
                         <div class="space-y-1.5 text-center md:text-left">
                             <h2 class="font-brand text-xl text-purple-300">🌌 ASCENSION TAURINE</h2>
                             <p class="text-xs text-slate-300 max-w-xl">
-                                Indispensable pour atteindre le Quintillion (10³⁰) ! Convertissez votre manche actuelle en <strong class="text-amber-300">Cristaux de Taurine</strong> (+25% de production permanente chacun) et débloquez des améliorations d'Ascension.
+                                Indispensable pour atteindre le Quintillion (10³⁰) ! Convertissez votre manche actuelle en <strong class="text-amber-300">Cristaux de Taurine</strong> (bonus de production permanent et dégressif ; les gains dépendent de votre total de canettes à vie, inutile de spammer l’Ascension) et débloquez des améliorations d'Ascension.
                             </p>
                             <div class="text-[11px] bg-red-950/70 border border-red-500/50 text-red-200 rounded-lg px-3 py-1.5 inline-block">
                                 ⚠️ <strong>Règle stricte :</strong> Le Prestige réinitialise vos canettes, générateurs, boosts classiques <strong>ET toutes vos couleurs/saveurs de canette</strong>. Vos Succès, Thèmes, Accessoires et le Compteur 1 Quintillion sont conservés.
@@ -813,6 +813,10 @@
         // =========================================================================
         const GOAL_QUINTILLION = 1e30;
         const PRESTIGE_THRESHOLD = 1e6; // 1 Million dans la manche actuelle
+        const PRESTIGE_EXP = 0.38;      // exposant du gain (calculé sur le TOTAL À VIE)
+        const PRESTIGE_COEF = 4;
+        const CRYSTAL_BONUS = 0.25;     // +25% par cristal ... dégressif via CRYSTAL_EXP
+        const CRYSTAL_EXP = 0.9;
         const SAVE_KEY = 'kong_strong_quintillion_v3';
 
         // 16 GÉNÉRATEURS ÉQUILIBRÉS POUR MONTER JUSQU'À 10^30
@@ -923,11 +927,11 @@
         const PRESTIGE_UPGRADES = [
             { id: 'p_start', name: 'Kit de Démarrage',       icon: '🚀', cost: 2,     desc: 'Démarre chaque manche avec 2 500 canettes et 10 Pièces de 50cts.' },
             { id: 'p_click', name: 'Doigt Divin',            icon: '👆', cost: 5,     desc: 'Multiplie la puissance de tous vos clics par x10 en permanence.' },
-            { id: 'p_prod1', name: 'Flux Taurine I',         icon: '⚡', cost: 10,    desc: 'Multiplie toute votre production globale par x5 en permanence.' },
+            { id: 'p_prod1', name: 'Flux Taurine I',         icon: '⚡', cost: 10,    desc: 'Multiplie toute votre production globale par x4 en permanence.' },
             { id: 'p_gold',  name: 'Aimant à Promos',        icon: '🌟', cost: 25,    desc: 'Les Canettes Dorées donnent x3 récompenses.' },
-            { id: 'p_prod2', name: 'Flux Taurine II',        icon: '🌌', cost: 100,   desc: 'Multiplie toute votre production globale par x20 en permanence.' },
-            { id: 'p_prod3', name: 'Singularité Kong',       icon: '👑', cost: 1000,  desc: 'Multiplie toute votre production globale par x100 en permanence.' },
-            { id: 'p_prod4', name: 'Ascension Quintillion',  icon: '💎', cost: 25000, desc: 'Multiplie toute votre production globale par x1 000 en permanence !' }
+            { id: 'p_prod2', name: 'Flux Taurine II',        icon: '🌌', cost: 100,   desc: 'Multiplie toute votre production globale par x12 en permanence.' },
+            { id: 'p_prod3', name: 'Singularité Kong',       icon: '👑', cost: 1000,  desc: 'Multiplie toute votre production globale par x40 en permanence.' },
+            { id: 'p_prod4', name: 'Ascension Quintillion',  icon: '💎', cost: 25000, desc: 'Multiplie toute votre production globale par x250 en permanence !' }
         ];
 
         // BOUTIQUE DE PERSONNALISATION : 7 THÈMES
@@ -1029,6 +1033,7 @@
                 activeFlavor: 'original',
                 // Prestige (conservé)
                 crystals: 0,
+                crystalsEarned: 0,
                 prestiges: 0,
                 prestigeUpgrades: [],
                 // Boutique (conservée)
@@ -1111,9 +1116,10 @@
         function formatNumber(n) {
             if (!isFinite(n) || n < 0) return '0';
             if (n < 1000) return n < 10 && n % 1 !== 0 ? n.toFixed(1).replace('.', ',') : Math.floor(n).toLocaleString('fr-FR');
-            const tier = Math.floor(Math.log10(Math.abs(n)) / 3);
+            let tier = Math.floor(Math.log10(Math.abs(n)) / 3);
             if (tier >= LONG_SCALE_SHORT.length) return n.toExponential(2);
-            const scaled = n / Math.pow(10, tier * 3);
+            let scaled = n / Math.pow(10, tier * 3);
+            if (scaled >= 999.5 && tier + 1 < LONG_SCALE_SHORT.length) { tier++; scaled = n / Math.pow(10, tier * 3); }
             const decimals = scaled < 10 ? 2 : scaled < 100 ? 1 : 0;
             return scaled.toFixed(decimals).replace('.', ',') + ' ' + LONG_SCALE_SHORT[tier];
         }
@@ -1124,9 +1130,10 @@
             if (n < 1e6) {
                 return Math.floor(n).toLocaleString('fr-FR');
             }
-            const tier = Math.floor(Math.log10(n) / 3);
+            let tier = Math.floor(Math.log10(n) / 3);
             if (tier >= LONG_SCALE_FULL.length) return n.toExponential(3);
-            const scaled = n / Math.pow(10, tier * 3);
+            let scaled = n / Math.pow(10, tier * 3);
+            if (scaled >= 999.9995 && tier + 1 < LONG_SCALE_FULL.length) { tier++; scaled = n / Math.pow(10, tier * 3); }
             return scaled.toFixed(3).replace('.', ',') + ' ' + LONG_SCALE_FULL[tier];
         }
 
@@ -1155,7 +1162,7 @@
 
         function getGlobalMultiplier() {
             let mult = 1;
-            mult *= (1 + state.crystals * 0.25); // +25% par Cristal de Taurine
+            mult *= getCrystalMult(); // bonus dégressif des Cristaux de Taurine
             mult *= (1 + state.achievements.length * 0.03); // +3% par Succès
             mult *= (1 + getFlavorBonusPct() / 100); // Bonus cumulé des saveurs de la manche
 
@@ -1163,10 +1170,10 @@
             if (state.upgrades.includes('syn1')) mult *= (1 + genBlocks * 0.02);
             if (state.upgrades.includes('syn2')) mult *= (1 + genBlocks * 0.05);
 
-            if (state.prestigeUpgrades.includes('p_prod1')) mult *= 5;
-            if (state.prestigeUpgrades.includes('p_prod2')) mult *= 20;
-            if (state.prestigeUpgrades.includes('p_prod3')) mult *= 100;
-            if (state.prestigeUpgrades.includes('p_prod4')) mult *= 1000;
+            if (state.prestigeUpgrades.includes('p_prod1')) mult *= 4;
+            if (state.prestigeUpgrades.includes('p_prod2')) mult *= 12;
+            if (state.prestigeUpgrades.includes('p_prod3')) mult *= 40;
+            if (state.prestigeUpgrades.includes('p_prod4')) mult *= 250;
 
             if (feverActive) mult *= getFeverMultiplier();
             if (frenzyActive) mult *= 7;
@@ -1219,9 +1226,34 @@
             return Math.max(0, Math.floor(Math.log((cans * (rate - 1)) / first + 1) / Math.log(rate)));
         }
 
+        function getCrystalMult(c = state.crystals) { return 1 + CRYSTAL_BONUS * Math.pow(Math.max(0, c), CRYSTAL_EXP); }
+        function getCrystalBonusPct(c = state.crystals) { return (getCrystalMult(c) - 1) * 100; }
+        function getSpentCrystals(s = state) {
+            return PRESTIGE_UPGRADES.reduce((a, u) => a + (s.prestigeUpgrades.includes(u.id) ? u.cost : 0), 0);
+        }
+        // Total de cristaux déjà gagnés à vie (en stock + dépensés). Compatible anciennes saves.
+        function getCrystalsEarned(s = state) {
+            return Math.max(s.crystalsEarned || 0, (s.crystals || 0) + getSpentCrystals(s));
+        }
+        // Le gain = (cristaux autorisés par le total à vie) - (cristaux déjà gagnés) => spam de Prestige impossible
         function getPotentialPrestigeCrystals() {
             if (state.totalCansRun < PRESTIGE_THRESHOLD) return 0;
-            return Math.floor(Math.pow(state.totalCansRun / PRESTIGE_THRESHOLD, 0.38) * 4);
+            const lifetime = Math.max(state.totalCansEver, state.totalCansRun);
+            const allowed = Math.floor(Math.pow(lifetime / PRESTIGE_THRESHOLD, PRESTIGE_EXP) * PRESTIGE_COEF);
+            return Math.max(0, allowed - getCrystalsEarned());
+        }
+
+        // Nettoie/migre une sauvegarde (anciennes saves, valeurs corrompues)
+        function migrateState() {
+            const def = getDefaultState();
+            ['cans','totalCansRun','totalCansEver','totalClicks','crystals','crystalsEarned','prestiges','feversTriggered','goldenClicked'].forEach(k => {
+                if (typeof state[k] !== 'number' || !isFinite(state[k]) || state[k] < 0) state[k] = def[k];
+            });
+            ['upgrades','unlockedFlavors','prestigeUpgrades','ownedThemes','ownedAccessories','activeAccessories','ownedEffects','activeEffects','achievements'].forEach(k => {
+                if (!Array.isArray(state[k])) state[k] = def[k];
+            });
+            state.totalCansEver = Math.max(state.totalCansEver, state.totalCansRun);
+            state.crystalsEarned = getCrystalsEarned();
         }
 
         // =========================================================================
@@ -1466,12 +1498,15 @@
 
             openModal(
                 '🌌 Confirmer l’Ascension Taurine ?',
-                `Vous allez recevoir +${formatNumber(gain)} Cristaux de Taurine (+${formatNumber(gain * 25)}% de production permanente).\n\n⚠️ ATTENTION : Vous allez perdre vos canettes en stock, vos générateurs, vos boosts classiques ET TOUTES VOS COULEURS / SAVEURS DE CANETTE acquises (retour à "Classique Original").\n\n✅ Conservés : Compteur 1 Quintillion, Succès, Cristaux de Taurine, Thèmes & Accessoires de la Boutique.`,
+                `Vous allez recevoir +${formatNumber(gain)} Cristaux de Taurine (bonus total : +${formatNumber(getCrystalBonusPct(state.crystals + gain))}% de production permanente).\n\n⚠️ ATTENTION : Vous allez perdre vos canettes en stock, vos générateurs, vos boosts classiques ET TOUTES VOS COULEURS / SAVEURS DE CANETTE acquises (retour à "Classique Original").\n\n✅ Conservés : Compteur 1 Quintillion, Succès, Cristaux de Taurine, Thèmes & Accessoires de la Boutique.`,
                 () => {
+                    const gain = getPotentialPrestigeCrystals(); // recalculé : évite tout double déclenchement
+                    if (gain <= 0) return;
                     const keep = {
                         totalCansEver: state.totalCansEver,
                         totalClicks: state.totalClicks,
                         crystals: state.crystals + gain,
+                        crystalsEarned: getCrystalsEarned() + gain,
                         prestiges: state.prestiges + 1,
                         prestigeUpgrades: [...state.prestigeUpgrades],
                         ownedThemes: [...state.ownedThemes],
@@ -1912,7 +1947,7 @@
 
             // 3. Header badges
             document.getElementById('header-crystals').textContent = formatNumber(state.crystals);
-            document.getElementById('header-prestige-bonus').textContent = `+${formatNumber(state.crystals * 25)}%`;
+            document.getElementById('header-prestige-bonus').textContent = `+${formatNumber(getCrystalBonusPct())}%`;
             document.getElementById('header-ach-count').textContent = state.achievements.length;
             document.getElementById('header-ach-total').textContent = ACHIEVEMENTS_DATA.length;
             document.getElementById('header-ach-bonus').textContent = state.achievements.length * 3;
@@ -1928,7 +1963,7 @@
             document.getElementById('prestige-gain').textContent = `+${formatNumber(potCrystals)}`;
             const btnPr = document.getElementById('btn-prestige');
             btnPr.disabled = potCrystals <= 0;
-            btnPr.textContent = potCrystals > 0 ? `LANCER L'ASCENSION (+${formatNumber(potCrystals)} 💎)` : 'ATTEINDRE 1M DANS LA MANCHE';
+            btnPr.textContent = potCrystals > 0 ? `LANCER L'ASCENSION (+${formatNumber(potCrystals)} 💎)` : (state.totalCansRun < PRESTIGE_THRESHOLD ? 'ATTEINDRE 1M DANS LA MANCHE' : 'PRODUISEZ PLUS POUR GAGNER DES 💎');
 
             // 6. Fever & Frenzy
             document.getElementById('fever-bar').style.width = `${Math.min(100, feverCharge)}%`;
@@ -1981,6 +2016,7 @@
                 const def = getDefaultState();
                 state = Object.assign(def, parsed);
                 state.generators = Object.assign(def.generators, parsed.generators || {});
+                migrateState();
             } catch (e) { state = getDefaultState(); }
         }
 
@@ -2092,6 +2128,7 @@
                     const def = getDefaultState();
                     state = Object.assign(def, parsed);
                     state.generators = Object.assign(def.generators, parsed.generators || {});
+                    migrateState();
                     applyTheme(state.activeTheme);
                     applyFlavorVisuals(state.activeFlavor);
                     applyAccessoriesVisuals();
