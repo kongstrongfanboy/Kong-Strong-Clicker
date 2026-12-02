@@ -1963,7 +1963,7 @@
         }
 
         // ÉVÉNEMENTS ALÉATOIRES TOUTES LES ~2 MINUTES
-        let penUntil = 0, penMult = 1, penClickMult = 1, _pp = false;
+        let penUntil = 0, penMult = 1, penClickMult = 1;
         const EVENTS = [
             {
                 icon: '🧾', title: 'CONTRÔLE FISCAL !',
@@ -2008,7 +2008,6 @@
         ];
 
         function scheduleEvent() {
-            // Toutes les ~2 minutes (entre 105s et 135s)
             const delay = 105000 + Math.random() * 30000;
             setTimeout(() => {
                 if (!document.hidden && Date.now() > penUntil && state.totalCansRun > 1500 && !fsAlertActive) {
@@ -2472,7 +2471,7 @@
             const def = ROUL_BETS.find(b => b.id === rouletteBet);
             const mult = getRouletteMult(def);
             const pick = Math.max(0, Math.min(36, parseInt(byId('roulette-num').value, 10) || 0));
-            const win = Math.random() < CASINO_WIN; // 30% de gain garanti
+            const win = Math.random() < CASINO_WIN;
             const pool = ROUL_ORDER.map((x, i) => i).filter(i => !!def.test(ROUL_ORDER[i], pick) === win);
             const k = pool[Math.floor(Math.random() * pool.length)];
             const n = ROUL_ORDER[k];
@@ -2504,7 +2503,7 @@
         function playSlots() {
             if (!casinoCanPlay()) return;
             const bet = casinoBet();
-            const win = Math.random() < CASINO_WIN; // 30% de gain garanti
+            const win = Math.random() < CASINO_WIN;
             const S = pickSym();
             const res = win ? [S, S, S] : SLOT_SYMS.slice().sort(() => Math.random() - 0.5).slice(0, 3);
             const mult = win ? S[2] : 0;
@@ -2674,8 +2673,18 @@
             } catch (e) { state = getDefaultState(); }
         }
 
-        function runLoadingScreen() {
+        let loaderDismissed = false;
+        function finishLoadingScreen() {
+            if (loaderDismissed) return;
+            loaderDismissed = true;
             const screen = document.getElementById('loading-screen');
+            if (!screen) return;
+            screen.style.opacity = '0';
+            screen.style.pointerEvents = 'none';
+            setTimeout(() => { if (screen.parentNode) screen.remove(); }, 500);
+        }
+
+        function runLoadingScreen() {
             const bar = document.getElementById('loading-bar');
             const pct = document.getElementById('loading-pct');
             const tip = document.getElementById('loading-tip');
@@ -2687,26 +2696,31 @@
             ];
             let progress = 10;
             const stepInt = setInterval(() => {
-                progress = Math.min(100, progress + 18 + Math.floor(Math.random() * 14));
-                bar.style.width = progress + '%';
-                pct.textContent = progress + '%';
-                if (progress >= 35 && progress < 65) tip.textContent = tips[1];
-                else if (progress >= 65 && progress < 95) tip.textContent = tips[2];
-                else if (progress >= 95) tip.textContent = tips[3];
-
+                progress = Math.min(100, progress + 22 + Math.floor(Math.random() * 14));
+                if (bar) bar.style.width = progress + '%';
+                if (pct) pct.textContent = progress + '%';
+                if (tip) {
+                    if (progress >= 35 && progress < 65) tip.textContent = tips[1];
+                    else if (progress >= 65 && progress < 95) tip.textContent = tips[2];
+                    else if (progress >= 95) tip.textContent = tips[3];
+                }
                 if (progress >= 100) {
                     clearInterval(stepInt);
-                    setTimeout(() => {
-                        screen.style.opacity = '0';
-                        screen.style.pointerEvents = 'none';
-                        setTimeout(() => screen.remove(), 520);
-                    }, 220);
+                    setTimeout(finishLoadingScreen, 180);
                 }
-            }, 140);
+            }, 110);
+
+            // Garde-fou absolu : même si le navigateur ralentit les timers, l'écran disparaît sous 1.4s
+            setTimeout(() => {
+                clearInterval(stepInt);
+                if (bar) bar.style.width = '100%';
+                if (pct) pct.textContent = '100%';
+                finishLoadingScreen();
+            }, 1400);
         }
 
         // =========================================================================
-        // 11. BOUCLE DE JEU 60 FPS
+        // 11. BOUCLE DE JEU 60 FPS & INITIALISATION ROBUSTE
         // =========================================================================
         let lastTick = performance.now();
         let uiAccum = 0;
@@ -2762,129 +2776,146 @@
             requestAnimationFrame(gameLoop);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        let initialized = false;
+        function initGame() {
+            if (initialized) return;
+            initialized = true;
+
             runLoadingScreen();
-            loadGame();
-            applyTheme(state.activeTheme);
-            applyFlavorVisuals(state.activeFlavor);
-            applyAccessoriesVisuals();
 
-            document.addEventListener('contextmenu', e => e.preventDefault());
-            document.querySelectorAll('.fc-btn').forEach(b => b.addEventListener('click', () => forcedBet(b.dataset.c)));
-            document.getElementById('can-button').addEventListener('click', handleCanClick);
-            initCasino();
+            try {
+                loadGame();
+                applyTheme(state.activeTheme);
+                applyFlavorVisuals(state.activeFlavor);
+                applyAccessoriesVisuals();
 
-            // Fermeture notification plein écran uniquement via le bouton OK, la croix ✕ ou Échap (pas en cliquant à côté)
-            document.getElementById('fs-notif-close').addEventListener('click', dismissFullScreenAlert);
-            document.getElementById('fs-notif-cross').addEventListener('click', dismissFullScreenAlert);
-            document.addEventListener('keydown', (e) => {
-                if (fsAlertActive && e.key === 'Escape') {
-                    e.preventDefault();
-                    dismissFullScreenAlert();
-                }
-            });
+                document.addEventListener('contextmenu', e => e.preventDefault());
+                document.querySelectorAll('.fc-btn').forEach(b => b.addEventListener('click', () => forcedBet(b.dataset.c)));
+                document.getElementById('can-button').addEventListener('click', handleCanClick);
+                initCasino();
 
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeTab = btn.dataset.tab;
-                    document.querySelectorAll('.tab-btn').forEach(b => {
-                        b.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white';
-                    });
-                    btn.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all theme-accent-bg shadow';
-                    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
-                    document.getElementById('tab-' + activeTab).classList.remove('hidden');
-                    renderActiveTab();
-                });
-            });
-
-            document.querySelectorAll('.buy-mode-btn').forEach(btn => {
-                btn.className = btn.dataset.buy === state.buyMode
-                    ? 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg'
-                    : 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
-                btn.addEventListener('click', () => {
-                    state.buyMode = btn.dataset.buy;
-                    document.querySelectorAll('.buy-mode-btn').forEach(b => b.className = 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white');
-                    btn.className = 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg';
-                    renderGenerators();
-                });
-            });
-
-            document.getElementById('btn-sound').addEventListener('click', () => {
-                state.soundEnabled = !state.soundEnabled;
-                updateUI();
-            });
-            document.getElementById('btn-save').addEventListener('click', () => saveGame(true));
-            document.getElementById('btn-prestige').addEventListener('click', doPrestige);
-
-            // Export / Import
-            const saveOv = document.getElementById('save-modal-overlay');
-            document.getElementById('btn-export-import').addEventListener('click', () => {
-                document.getElementById('save-code-area').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-                saveOv.classList.remove('hidden'); saveOv.classList.add('flex');
-            });
-            document.getElementById('save-modal-close').addEventListener('click', () => {
-                saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
-            });
-            document.getElementById('btn-copy-save').addEventListener('click', () => {
-                const ta = document.getElementById('save-code-area');
-                ta.select();
-                document.execCommand('copy');
-                showFullScreenAlert('Code Copié !', 'Votre code de sauvegarde a été copié dans le presse-papiers.', '📋', 'info');
-            });
-            document.getElementById('btn-import-save').addEventListener('click', () => {
-                try {
-                    const code = document.getElementById('save-code-area').value.trim();
-                    const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
-                    const def = getDefaultState();
-                    state = Object.assign(def, parsed);
-                    state.generators = Object.assign(def.generators, parsed.generators || {});
-                    migrateState();
-                    applyTheme(state.activeTheme);
-                    applyFlavorVisuals(state.activeFlavor);
-                    applyAccessoriesVisuals();
-                    saveGame(false);
-                    renderActiveTab();
-                    updateUI();
-                    saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
-                    showFullScreenAlert('Import Réussi !', 'Votre sauvegarde a été chargée avec succès.', '📥', 'success');
-                } catch (e) {
-                    showFullScreenAlert('Erreur d’Import', 'Le code de sauvegarde saisi est invalide.', '❌', 'danger');
-                }
-            });
-
-            // Reset complet
-            document.getElementById('btn-reset').addEventListener('click', () => {
-                openModal(
-                    '🗑️ Réinitialisation Complète ?',
-                    'Attention : cela effacera TOUTE votre progression, y compris le compteur 10¹⁰⁰, vos Cristaux de Taurine, vos Succès et toute votre Boutique.',
-                    () => {
-                        window._rs = true;
-                        localStorage.removeItem(SAVE_KEY);
-                        location.reload();
+                // Fermeture notification plein écran uniquement via le bouton OK, la croix ✕ ou Échap
+                document.getElementById('fs-notif-close').addEventListener('click', dismissFullScreenAlert);
+                document.getElementById('fs-notif-cross').addEventListener('click', dismissFullScreenAlert);
+                document.addEventListener('keydown', (e) => {
+                    if (fsAlertActive && e.key === 'Escape') {
+                        e.preventDefault();
+                        dismissFullScreenAlert();
                     }
-                );
-            });
+                });
 
-            document.getElementById('modal-cancel').addEventListener('click', closeModal);
-            document.getElementById('modal-confirm').addEventListener('click', () => { if (modalCb) modalCb(); closeModal(); });
-            document.getElementById('victory-modal-close').addEventListener('click', () => {
-                const ov = document.getElementById('victory-modal-overlay');
-                ov.classList.add('hidden'); ov.classList.remove('flex');
-            });
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeTab = btn.dataset.tab;
+                        document.querySelectorAll('.tab-btn').forEach(b => {
+                            b.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all text-slate-400 hover:text-white';
+                        });
+                        btn.className = 'tab-btn py-2 px-1 rounded-lg text-xs font-tech font-bold transition-all theme-accent-bg shadow';
+                        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                        document.getElementById('tab-' + activeTab).classList.remove('hidden');
+                        renderActiveTab();
+                    });
+                });
 
-            if (state.casinoPending) casinoSettle();
-            renderActiveTab();
-            updateUI();
-            setInterval(() => saveGame(false), 10000);
-            document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(false); });
-            window.addEventListener('beforeunload', () => saveGame(false));
-            scheduleEvent();
-            scheduleForcedCasino();
-            initKonami();
-            scheduleGoldenCan();
-            lastTick = performance.now();
-            requestAnimationFrame(gameLoop);
-        });
+                document.querySelectorAll('.buy-mode-btn').forEach(btn => {
+                    btn.className = btn.dataset.buy === state.buyMode
+                        ? 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg'
+                        : 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+                    btn.addEventListener('click', () => {
+                        state.buyMode = btn.dataset.buy;
+                        document.querySelectorAll('.buy-mode-btn').forEach(b => b.className = 'buy-mode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white');
+                        btn.className = 'buy-mode-btn px-2.5 py-1 rounded-lg theme-accent-bg';
+                        renderGenerators();
+                    });
+                });
+
+                document.getElementById('btn-sound').addEventListener('click', () => {
+                    state.soundEnabled = !state.soundEnabled;
+                    updateUI();
+                });
+                document.getElementById('btn-save').addEventListener('click', () => saveGame(true));
+                document.getElementById('btn-prestige').addEventListener('click', doPrestige);
+
+                // Export / Import
+                const saveOv = document.getElementById('save-modal-overlay');
+                document.getElementById('btn-export-import').addEventListener('click', () => {
+                    document.getElementById('save-code-area').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+                    saveOv.classList.remove('hidden'); saveOv.classList.add('flex');
+                });
+                document.getElementById('save-modal-close').addEventListener('click', () => {
+                    saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
+                });
+                document.getElementById('btn-copy-save').addEventListener('click', () => {
+                    const ta = document.getElementById('save-code-area');
+                    ta.select();
+                    document.execCommand('copy');
+                    showFullScreenAlert('Code Copié !', 'Votre code de sauvegarde a été copié dans le presse-papiers.', '📋', 'info');
+                });
+                document.getElementById('btn-import-save').addEventListener('click', () => {
+                    try {
+                        const code = document.getElementById('save-code-area').value.trim();
+                        const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+                        const def = getDefaultState();
+                        state = Object.assign(def, parsed);
+                        state.generators = Object.assign(def.generators, parsed.generators || {});
+                        migrateState();
+                        applyTheme(state.activeTheme);
+                        applyFlavorVisuals(state.activeFlavor);
+                        applyAccessoriesVisuals();
+                        saveGame(false);
+                        renderActiveTab();
+                        updateUI();
+                        saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
+                        showFullScreenAlert('Import Réussi !', 'Votre sauvegarde a été chargée avec succès.', '📥', 'success');
+                    } catch (e) {
+                        showFullScreenAlert('Erreur d’Import', 'Le code de sauvegarde saisi est invalide.', '❌', 'danger');
+                    }
+                });
+
+                // Reset complet
+                document.getElementById('btn-reset').addEventListener('click', () => {
+                    openModal(
+                        '🗑️ Réinitialisation Complète ?',
+                        'Attention : cela effacera TOUTE votre progression, y compris le compteur 10¹⁰⁰, vos Cristaux de Taurine, vos Succès et toute votre Boutique.',
+                        () => {
+                            window._rs = true;
+                            localStorage.removeItem(SAVE_KEY);
+                            location.reload();
+                        }
+                    );
+                });
+
+                document.getElementById('modal-cancel').addEventListener('click', closeModal);
+                document.getElementById('modal-confirm').addEventListener('click', () => { if (modalCb) modalCb(); closeModal(); });
+                document.getElementById('victory-modal-close').addEventListener('click', () => {
+                    const ov = document.getElementById('victory-modal-overlay');
+                    ov.classList.add('hidden'); ov.classList.remove('flex');
+                });
+
+                if (state.casinoPending) casinoSettle();
+                renderActiveTab();
+                updateUI();
+                setInterval(() => saveGame(false), 10000);
+                document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(false); });
+                window.addEventListener('beforeunload', () => saveGame(false));
+                scheduleEvent();
+                scheduleForcedCasino();
+                initKonami();
+                scheduleGoldenCan();
+                lastTick = performance.now();
+                requestAnimationFrame(gameLoop);
+            } catch (err) {
+                console.error('Erreur initialisation:', err);
+                finishLoadingScreen();
+            }
+        }
+
+        // Exécution immédiate si le DOM est déjà chargé (évite le blocage à 10% en iframe/preview)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGame);
+        } else {
+            initGame();
+        }
     })();
     </script>
 </body>
