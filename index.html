@@ -91,7 +91,7 @@
             --radius: 1.15rem;
         }
 
-        /* Thème 5 : Lidl */
+        /* Thème 5 : Lidl Kong */
         body.theme-discount {
             --bg-main: #0050aa;
             --bg-pattern: radial-gradient(circle at 50% 0%, rgba(255, 240, 0, 0.28), transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.06), transparent 40%);
@@ -110,24 +110,6 @@
         body.theme-discount .theme-accent-bg { color: #0050aa; }
         body.theme-discount header { border-bottom: 4px solid #e60a14; }
         body.theme-discount header .theme-accent-bg { background: #fff000; border: 3px solid #e60a14; border-radius: 50%; }
-
-        /* Thème 8 : Noël */
-        body.theme-noel {
-            --bg-main: #0b1f17;
-            --bg-pattern: radial-gradient(#ffffff 1.4px, transparent 1.6px), radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1.2px), radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.22), transparent 45%), radial-gradient(circle at 85% 90%, rgba(34, 197, 94, 0.22), transparent 45%);
-            --panel-bg: rgba(10, 38, 26, 0.92);
-            --card-bg: rgba(18, 56, 38, 0.9);
-            --card-border: rgba(248, 250, 252, 0.4);
-            --accent: #dc2626;
-            --accent-2: #16a34a;
-            --text-main: #fff7ed;
-            --text-muted: #bbf7d0;
-            --font-body: 'Inter', sans-serif;
-            --font-brand: 'Russo One', sans-serif;
-            --font-tech: 'Chakra Petch', sans-serif;
-            --radius: 1.15rem;
-            background-size: 90px 90px, 53px 53px, auto, auto;
-        }
 
         /* Thème 6 : VIP Or & Luxe */
         body.theme-vip {
@@ -164,6 +146,24 @@
             --font-tech: 'Chakra Petch', sans-serif;
             --radius: 1.15rem;
             background-size: auto, auto, 48px 48px;
+        }
+
+        /* Thème 8 : Noël Givré */
+        body.theme-noel {
+            --bg-main: #0b1f17;
+            --bg-pattern: radial-gradient(#ffffff 1.4px, transparent 1.6px), radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1.2px), radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.22), transparent 45%), radial-gradient(circle at 85% 90%, rgba(34, 197, 94, 0.22), transparent 45%);
+            --panel-bg: rgba(10, 38, 26, 0.92);
+            --card-bg: rgba(18, 56, 38, 0.9);
+            --card-border: rgba(248, 250, 252, 0.4);
+            --accent: #dc2626;
+            --accent-2: #16a34a;
+            --text-main: #fff7ed;
+            --text-muted: #bbf7d0;
+            --font-body: 'Inter', sans-serif;
+            --font-brand: 'Russo One', sans-serif;
+            --font-tech: 'Chakra Petch', sans-serif;
+            --radius: 1.15rem;
+            background-size: 90px 90px, 53px 53px, auto, auto;
         }
 
         /* =========================================================
@@ -214,7 +214,7 @@
         ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.35); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 9999px; opacity: 0.7; }
 
-        /* Barre du Grand Compteur Global */
+        /* Barre du Grand Compteur */
         .trillion-bar-fill {
             background: linear-gradient(90deg, #00b4ff, #38bdf8, #a855f7, #f59e0b, #facc15);
             background-size: 200% 100%;
@@ -272,7 +272,7 @@
             100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3) rotate(var(--rot)); }
         }
 
-        /* Canette dorée */
+        /* Canette dorée volante */
         .golden-can {
             position: fixed;
             z-index: 55;
@@ -648,11 +648,11 @@
                 </p>
             </div>
 
-            <!-- Mini-Statistiques de la manche -->
+            <!-- Mini-Statistiques -->
             <div class="w-full relative z-10 mt-3 grid grid-cols-3 gap-2 text-center font-tech">
                 <div class="bg-black/40 border border-slate-800 rounded-xl p-2">
-                    <div class="text-[10px]" style="color: var(--text-muted);">Manche</div>
-                    <div id="stat-run-cans" class="text-xs sm:text-sm font-bold text-white tabular-nums">0</div>
+                    <div class="text-[10px]" style="color: var(--text-muted);">Total à vie</div>
+                    <div id="stat-ever-cans" class="text-xs sm:text-sm font-bold text-white tabular-nums">0</div>
                 </div>
                 <div class="bg-black/40 border border-slate-800 rounded-xl p-2">
                     <div class="text-[10px]" style="color: var(--text-muted);">Clics</div>
@@ -885,18 +885,18 @@
 
     <!-- ==================== MODALE PLEIN ÉCRAN POUR TOUTES LES AUTRES NOTIFICATIONS ==================== -->
     <div id="fullscreen-notif-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[80] hidden items-center justify-center p-4">
-        <div id="fs-notif-card" class="fs-alert-pop bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(0,0,0,0.9)] space-y-4">
+        <div id="fs-notif-card" class="relative fs-alert-pop bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(0,0,0,0.9)] space-y-4">
+            <button id="fs-notif-cross" aria-label="Fermer la notification" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white font-bold text-base transition">
+                ✕
+            </button>
             <div id="fs-notif-icon" class="text-6xl sm:text-7xl animate-bounce select-none">⚡</div>
             <div class="inline-block px-3 py-0.5 rounded-full bg-white/10 font-tech text-[10px] uppercase tracking-widest text-slate-300">
                 ALERTE KONG STRONG
             </div>
             <h2 id="fs-notif-title" class="font-brand text-2xl sm:text-3xl text-amber-400 tracking-wide">ÉVÉNEMENT</h2>
             <p id="fs-notif-message" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div id="fs-notif-timer-bar" class="h-full bg-amber-400 transition-none" style="width: 100%"></div>
-            </div>
             <button id="fs-notif-close" class="w-full py-3 rounded-xl font-brand text-sm sm:text-base theme-accent-bg hover:brightness-110 shadow-lg tracking-wider">
-                COMPRIS !
+                OK
             </button>
         </div>
     </div>
@@ -935,7 +935,7 @@
             <div class="text-5xl animate-bounce">👑⚡🌌</div>
             <h2 class="font-brand text-2xl sm:text-3xl text-amber-400">10¹⁰⁰ CANETTES !</h2>
             <p class="text-sm text-slate-200 leading-relaxed">
-                LÉGENDAIRE ! Vous avez atteint l'objectif ultime de <strong>10¹⁰⁰ (1 Googol)</strong> de canettes Kong Strong ! Le multivers entier tourne désormais à la taurine grâce à vous.
+                LÉGENDAIRE ! Vous avez atteint l'objectif ultime de <strong>10¹⁰⁰ (1 Googol)</strong> de canettes Kong Strong dans cette manche ! Le multivers entier tourne désormais à la taurine grâce à vous.
             </p>
             <div class="bg-black/50 border border-amber-500/40 rounded-xl p-3 text-xs font-tech text-amber-200">
                 Vous pouvez fermer cette fenêtre et continuer à jouer en <strong>Mode Infini</strong> pour explorer l’au-delà du Googol et compléter 100% du jeu !
@@ -977,7 +977,7 @@
         const CRYSTAL_EXP = 0.68;
         const SAVE_KEY = 'kong_strong_quintillion_v4';
 
-        // 32 GÉNÉRATEURS RÉÉQUILIBRÉS (COÛTS PLUS ÉLEVÉS & PRODUCTION CALÉE)
+        // 32 GÉNÉRATEURS RÉÉQUILIBRÉS
         const GENERATORS_DATA = [
             { id: 'coin',        name: 'Pièce de 50cts',             icon: '🪙', baseCps: 0.2,      baseCost: 25,        desc: 'Trouvée au fond d’une poche pour une canette fraîche.' },
             { id: 'cart',        name: 'Chariot Lidl',               icon: '🛒', baseCps: 1.5,      baseCost: 250,       desc: 'Un chariot rempli à ras bord de packs de 6.' },
@@ -1021,7 +1021,7 @@
             baseCost: 8e24 * Math.pow(6000, i + 1)
         }));
 
-        // 8 SAVEURS / COULEURS DE CANETTE (RÉINITIALISÉES AU PRESTIGE, COÛTS & BONUS RÉÉQUILIBRÉS)
+        // 8 SAVEURS / COULEURS DE CANETTE (RÉINITIALISÉES AU PRESTIGE)
         const FLAVORS_DATA = [
             {
                 id: 'original', name: 'Classique Original', subtitle: 'Noir & Bleu Électrique', cost: 0, bonusPct: 0,
@@ -1081,7 +1081,7 @@
             // Synergies
             { id: 'syn1', name: 'Synergie Logistique',icon: '🔗', cost: 2.5e6,    desc: '+1% de production globale par 10 générateurs possédés.', type: 'synergyGen', val: 0.01, req: s => getTotalGenerators(s) >= 60 },
             { id: 'syn2', name: 'Hyper-Synergie Kong',icon: '🧬', cost: 5e11,     desc: '+2.5% de production globale par 10 générateurs possédés.', type: 'synergyGen', val: 0.025, req: s => getTotalGenerators(s) >= 300 },
-            // Multiplicateurs de générateurs (x2 à 10, x3 à 35, x5 à 75 — plus coûteux et exigeants)
+            // Multiplicateurs de générateurs (x2 à 10, x3 à 35, x5 à 75)
             ...GENERATORS_DATA.map(g => ({
                 id: `gm1_${g.id}`, name: `Boost ${g.name}`, icon: g.icon,
                 cost: Math.floor(g.baseCost * 15),
@@ -1111,7 +1111,7 @@
             if (p) { const r = u.req; u.req = s => s.upgrades.includes(p) && r(s); }
         });
 
-        // AMÉLIORATIONS PERMANENTES DE PRESTIGE (RÉÉQUILIBRÉES)
+        // AMÉLIORATIONS PERMANENTES DE PRESTIGE
         const PRESTIGE_UPGRADES = [
             { id: 'p_start', name: 'Kit de Démarrage',       icon: '🚀', cost: 5,     desc: 'Démarre chaque manche avec 1 000 canettes et 5 Pièces de 50cts.' },
             { id: 'p_click', name: 'Doigt Divin',            icon: '👆', cost: 15,    desc: 'Multiplie la puissance de tous vos clics par x5 en permanence.' },
@@ -1368,7 +1368,6 @@
             return state.upgrades.includes('f1') ? 14 : 10;
         }
 
-        // Multiplicateurs de prestige rééquilibrés
         const PROD_MULT = {
             p_prod1: 2,
             p_prod2: 4,
@@ -1397,8 +1396,8 @@
             for (const pid in PROD_MULT) {
                 if (state.prestigeUpgrades.includes(pid)) mult *= PROD_MULT[pid];
             }
-            if (casinoDebuff) mult *= 0.5;          // Malus casino : -50%
-            if (goldenMalusActive) mult *= 0.5;     // Malus canette volante périmée : -50% (1 min)
+            if (casinoDebuff) mult *= 0.5;            // Malus casino : -50%
+            if (goldenMalusActive) mult *= 0.5;       // Malus canette volante périmée : -50% (1 min)
             if (Date.now() < penUntil) mult *= penMult; // Événements aléatoires
 
             if (feverActive) mult *= getFeverMultiplier(); // x2 de base
@@ -1440,7 +1439,6 @@
             return (_cpcBase * _mult + _cps * _cpcPct) * clickPen;
         }
 
-        // Croissance de prix rééquilibrée (1.22 au lieu de 1.15)
         const GEN_COST_RATE = 1.22;
         function getGeneratorCost(genData, owned, amount) {
             if (amount === 1) return Math.floor(genData.baseCost * Math.pow(GEN_COST_RATE, owned));
@@ -1569,10 +1567,9 @@
             }, 4000);
         }
 
-        // Notification PLEIN ÉCRAN (file d'attente pour toutes les autres alertes)
+        // Notification PLEIN ÉCRAN (file d'attente, fermée uniquement par croix ✕, bouton OK ou Échap)
         const fsAlertQueue = [];
         let fsAlertActive = false;
-        let fsAlertTimer = null;
 
         function showFullScreenAlert(title, message, icon = '⚡', variant = 'gold') {
             fsAlertQueue.push({ title, message, icon, variant });
@@ -1592,60 +1589,42 @@
             const ov = document.getElementById('fullscreen-notif-overlay');
             const card = document.getElementById('fs-notif-card');
             const titleEl = document.getElementById('fs-notif-title');
-            const bar = document.getElementById('fs-notif-timer-bar');
 
             const styles = {
                 danger: {
-                    card: 'fs-alert-pop bg-gradient-to-b from-red-950/95 via-slate-950 to-slate-950 border-2 border-red-500 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(239,68,68,0.55)] space-y-4',
-                    title: 'font-brand text-2xl sm:text-3xl text-red-400 tracking-wide',
-                    bar: 'h-full bg-red-500'
+                    card: 'relative fs-alert-pop bg-gradient-to-b from-red-950/95 via-slate-950 to-slate-950 border-2 border-red-500 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(239,68,68,0.55)] space-y-4',
+                    title: 'font-brand text-2xl sm:text-3xl text-red-400 tracking-wide'
                 },
                 gold: {
-                    card: 'fs-alert-pop bg-gradient-to-b from-amber-950/95 via-slate-950 to-slate-950 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(250,204,21,0.45)] space-y-4',
-                    title: 'font-brand text-2xl sm:text-3xl text-amber-400 tracking-wide',
-                    bar: 'h-full bg-amber-400'
+                    card: 'relative fs-alert-pop bg-gradient-to-b from-amber-950/95 via-slate-950 to-slate-950 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(250,204,21,0.45)] space-y-4',
+                    title: 'font-brand text-2xl sm:text-3xl text-amber-400 tracking-wide'
                 },
                 success: {
-                    card: 'fs-alert-pop bg-gradient-to-b from-emerald-950/95 via-slate-950 to-slate-950 border-2 border-emerald-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(52,211,153,0.45)] space-y-4',
-                    title: 'font-brand text-2xl sm:text-3xl text-emerald-400 tracking-wide',
-                    bar: 'h-full bg-emerald-400'
+                    card: 'relative fs-alert-pop bg-gradient-to-b from-emerald-950/95 via-slate-950 to-slate-950 border-2 border-emerald-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(52,211,153,0.45)] space-y-4',
+                    title: 'font-brand text-2xl sm:text-3xl text-emerald-400 tracking-wide'
                 },
                 purple: {
-                    card: 'fs-alert-pop bg-gradient-to-b from-purple-950/95 via-slate-950 to-slate-950 border-2 border-purple-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(192,132,252,0.45)] space-y-4',
-                    title: 'font-brand text-2xl sm:text-3xl text-purple-300 tracking-wide',
-                    bar: 'h-full bg-purple-400'
+                    card: 'relative fs-alert-pop bg-gradient-to-b from-purple-950/95 via-slate-950 to-slate-950 border-2 border-purple-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(192,132,252,0.45)] space-y-4',
+                    title: 'font-brand text-2xl sm:text-3xl text-purple-300 tracking-wide'
                 },
                 info: {
-                    card: 'fs-alert-pop bg-gradient-to-b from-sky-950/95 via-slate-950 to-slate-950 border-2 border-sky-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(56,189,248,0.45)] space-y-4',
-                    title: 'font-brand text-2xl sm:text-3xl text-sky-400 tracking-wide',
-                    bar: 'h-full bg-sky-400'
+                    card: 'relative fs-alert-pop bg-gradient-to-b from-sky-950/95 via-slate-950 to-slate-950 border-2 border-sky-400 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(56,189,248,0.45)] space-y-4',
+                    title: 'font-brand text-2xl sm:text-3xl text-sky-400 tracking-wide'
                 }
             };
+
             const st = styles[item.variant] || styles.gold;
             card.className = st.card;
             titleEl.className = st.title;
-            bar.className = st.bar;
-
-            document.getElementById('fs-notif-icon').textContent = item.icon;
             titleEl.textContent = item.title;
+            document.getElementById('fs-notif-icon').textContent = item.icon;
             document.getElementById('fs-notif-message').textContent = item.message;
 
-            bar.style.transition = 'none';
-            bar.style.width = '100%';
             ov.classList.remove('hidden');
             ov.classList.add('flex');
-
-            requestAnimationFrame(() => {
-                bar.style.transition = 'width 4.8s linear';
-                bar.style.width = '0%';
-            });
-
-            clearTimeout(fsAlertTimer);
-            fsAlertTimer = setTimeout(() => processNextFullScreenAlert(), 4900);
         }
 
         function dismissFullScreenAlert() {
-            clearTimeout(fsAlertTimer);
             processNextFullScreenAlert();
         }
 
@@ -1678,7 +1657,6 @@
             }
         }, 420);
 
-        // Effet d'ambiance : Particules Flottantes sur la souris
         let lastSparkTime = 0;
         document.addEventListener('mousemove', (e) => {
             if (!state.activeEffects.includes('particles')) return;
@@ -1723,7 +1701,7 @@
             playClickSound();
 
             if (!feverActive) {
-                feverCharge = Math.min(100, feverCharge + 5.5);
+                feverCharge = Math.min(100, feverCharge + 6.5);
                 if (feverCharge >= 100) activateFever();
             }
 
@@ -1738,7 +1716,7 @@
             state.feversTriggered += 1;
             document.getElementById('click-panel').classList.add('fever-active');
             playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
-            showFullScreenAlert('SURCHARGE CAFÉINE !', `Production multipliée par x${getFeverMultiplier()} pendant ${feverTimeLeft} secondes !`, '🔥', 'gold');
+            showFullScreenAlert('SURCHARGE CAFÉINE !', `Production x${getFeverMultiplier()} pendant ${feverTimeLeft}s !`, '🔥', 'danger');
             checkVictoryAndAchievements();
         }
 
@@ -1785,7 +1763,7 @@
             state.activeFlavor = fid;
             applyFlavorVisuals(fid);
             playToneSequence([523, 659, 784], 'triangle', 0.14);
-            showFullScreenAlert('SAVEUR DÉBLOQUÉE !', `${f.name} (+${f.bonusPct}% de production) est désormais équipée !`, '🥫', 'info');
+            showFullScreenAlert('Saveur débloquée !', `${f.name} (+${f.bonusPct}% prod.) équipée !`, '🥫', 'info');
             checkVictoryAndAchievements();
             renderFlavors();
             updateUI();
@@ -1798,7 +1776,7 @@
             state.prestigeUpgrades.push(pid);
             _dirty = true;
             playToneSequence([587, 880, 1174], 'triangle', 0.16);
-            showFullScreenAlert('AMÉLIORATION D’ASCENSION !', `${u.name} activée de façon permanente !`, u.icon, 'purple');
+            showFullScreenAlert('Amélioration d’Ascension !', `${u.name} activée en permanence !`, u.icon, 'purple');
             renderPrestige();
             updateUI();
         }
@@ -1809,15 +1787,15 @@
 
             openModal(
                 '🌌 Confirmer l’Ascension Taurine ?',
-                `Vous allez recevoir +${formatNumber(gain)} Cristaux de Taurine (bonus total : +${formatNumber(getCrystalBonusPct(state.crystals + gain))}% de production permanente).\n\n⚠️ ATTENTION : La barre d'objectif 10¹⁰⁰ en haut va se réinitialiser à 0, ainsi que vos canettes en stock, vos générateurs, vos boosts classiques ET TOUTES VOS COULEURS / SAVEURS DE CANETTE.\n\n✅ Conservés : Succès, Cristaux de Taurine, Thèmes & Accessoires de la Boutique.`,
+                `Vous allez recevoir +${formatNumber(gain)} Cristaux de Taurine (bonus total : +${formatNumber(getCrystalBonusPct(state.crystals + gain))}% de production permanente).\n\n⚠️ ATTENTION : La barre 10¹⁰⁰ du haut se réinitialise à 0%, et vous perdez vos canettes en stock, vos générateurs, vos boosts classiques ET TOUTES VOS COULEURS / SAVEURS DE CANETTE acquises (retour à "Classique Original").\n\n✅ Conservés : Succès, Cristaux de Taurine, Thèmes & Accessoires de la Boutique.`,
                 () => {
-                    const realGain = getPotentialPrestigeCrystals();
-                    if (realGain <= 0) return;
+                    const gainNow = getPotentialPrestigeCrystals();
+                    if (gainNow <= 0) return;
                     const keep = {
                         totalCansEver: state.totalCansEver,
                         totalClicks: state.totalClicks,
-                        crystals: state.crystals + realGain,
-                        crystalsEarned: getCrystalsEarned() + realGain,
+                        crystals: state.crystals + gainNow,
+                        crystalsEarned: getCrystalsEarned() + gainNow,
                         prestiges: state.prestiges + 1,
                         prestigeUpgrades: [...state.prestigeUpgrades],
                         ownedThemes: [...state.ownedThemes],
@@ -1832,10 +1810,7 @@
                         victoryShown: false,
                         soundEnabled: state.soundEnabled,
                         buyMode: state.buyMode,
-                        taxesPaid: state.taxesPaid,
-                        casinoSpins: state.casinoSpins,
-                        casinoWins: state.casinoWins,
-                        casinoJackpots: state.casinoJackpots
+                        taxesPaid: state.taxesPaid
                     };
                     state = Object.assign(getDefaultState(), keep);
 
@@ -1845,28 +1820,21 @@
                         state.generators.coin = 5;
                     }
 
-                    feverCharge = 0;
-                    feverActive = false;
-                    frenzyActive = false;
-                    penUntil = 0;
-                    penMult = 1;
-                    penClickMult = 1;
+                    feverCharge = 0; feverActive = false; frenzyActive = false;
+                    penUntil = 0; penMult = 1; penClickMult = 1;
                     document.getElementById('click-panel').classList.remove('fever-active');
                     document.getElementById('victory-badge').classList.add('hidden');
                     applyFlavorVisuals('original');
-                    _dirty = true;
                     playToneSequence([392, 523, 659, 784, 1046], 'triangle', 0.22);
-                    showFullScreenAlert('ASCENSION RÉUSSIE !', `+${formatNumber(realGain)} Cristaux de Taurine gagnés ! La barre 10¹⁰⁰ et vos saveurs ont été réinitialisées pour une nouvelle ascension.`, '🌌', 'purple');
+                    showFullScreenAlert('Ascension Réussie !', `+${formatNumber(gainNow)} Cristaux de Taurine gagnés ! La barre 10¹⁰⁰ et vos saveurs ont été réinitialisées.`, '🌌', 'purple');
                     checkVictoryAndAchievements();
                     saveGame(false);
-                    updateFast();
                     renderActiveTab();
                     updateUI();
                 }
             );
         }
 
-        // Actions Boutique (Thèmes, Accessoires, Effets)
         function handleThemeAction(tid) {
             const t = THEMES_DATA.find(x => x.id === tid);
             if (!t) return;
@@ -1874,7 +1842,7 @@
                 if (state.cans < t.cost) return;
                 state.cans -= t.cost;
                 state.ownedThemes.push(tid);
-                showFullScreenAlert('THÈME DÉBLOQUÉ !', `Le thème « ${t.name} » est débloqué définitivement !`, t.icon, 'gold');
+                showFullScreenAlert('Thème acheté !', `${t.name} débloqué définitivement !`, t.icon, 'gold');
             }
             state.activeTheme = tid;
             applyTheme(tid);
@@ -1892,7 +1860,7 @@
                 state.cans -= a.cost;
                 state.ownedAccessories.push(aid);
                 state.activeAccessories.push(aid);
-                showFullScreenAlert('ACCESSOIRE ACHETÉ !', `« ${a.name} » est désormais équipé sur votre canette !`, a.icon, 'info');
+                showFullScreenAlert('Accessoire acheté !', `${a.name} équipé sur votre canette !`, a.icon, 'gold');
             } else {
                 const idx = state.activeAccessories.indexOf(aid);
                 if (idx >= 0) state.activeAccessories.splice(idx, 1);
@@ -1913,7 +1881,7 @@
                 state.cans -= fx.cost;
                 state.ownedEffects.push(eid);
                 state.activeEffects.push(eid);
-                showFullScreenAlert('EFFET D’AMBIANCE ACTIVÉ !', `« ${fx.name} » a été ajouté à votre interface !`, fx.icon, 'purple');
+                showFullScreenAlert('Effet d’ambiance acheté !', `${fx.name} activé !`, fx.icon, 'gold');
             } else {
                 const idx = state.activeEffects.indexOf(eid);
                 if (idx >= 0) state.activeEffects.splice(idx, 1);
@@ -1926,7 +1894,7 @@
         }
 
         // =========================================================================
-        // 7. CANETTES DORÉES (20% DE MALUS DE 1 MIN) & ÉVÉNEMENTS (~2 MIN)
+        // 7. CANETTES VOLANTES (20% MALUS 1 MIN), ÉVÉNEMENTS (~2 MIN) & SUCCÈS
         // =========================================================================
         function spawnGoldenCan() {
             if (document.getElementById('golden-can-el')) return;
@@ -1960,100 +1928,87 @@
                 clearInterval(moveInt);
                 el.remove();
                 state.goldenClicked += 1;
-                const roll = Math.random();
 
-                // 20% de chance de provoquer un malus de 1 minute !
-                if (roll < 0.20) {
+                // 20% de chance de provoquer un malus de 1 minute (-50% production)
+                if (Math.random() < 0.20) {
                     state.goldenMalusUntil = Date.now() + 60000;
                     _dirty = true;
-                    playToneSequence([330, 247, 185], 'sawtooth', 0.22);
-                    showFullScreenAlert(
-                        '🤢 CANETTE VOLANTE PÉRIMÉE !',
-                        'Aïe ! Cette promo flash était avariée : votre production est réduite de -50% pendant 1 minute !',
-                        '🤢',
-                        'danger'
-                    );
-                } else if (roll < 0.60) {
-                    // 40% de chance : Frénésie x4
-                    playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
-                    const goldMult = state.prestigeUpgrades.includes('p_gold') ? 2 : 1;
+                    playToneSequence([311, 233, 174], 'sawtooth', 0.24);
+                    spawnFloatingText(e.clientX, e.clientY, 'MALUS -50% (1 min) !', '#84cc16');
+                    showFullScreenAlert('🤢 CANETTE PÉRIMÉE !', 'Pas de chance ! Cette canette volante était périmée : production réduite de -50% pendant 1 minute.', '🤢', 'danger');
+                    checkVictoryAndAchievements();
+                    updateUI();
+                    return;
+                }
+
+                // 80% de chance : Bonus
+                playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
+                const goldMult = state.prestigeUpgrades.includes('p_gold') ? 2 : 1;
+
+                if (Math.random() < 0.5) {
                     frenzyActive = true;
-                    frenzyTimeLeft = 12 * goldMult;
-                    _dirty = true;
-                    showFullScreenAlert(
-                        '🌟 FRÉNÉSIE TAURINE !',
-                        `Jackpot énergétique ! Production multipliée par x4 pendant ${frenzyTimeLeft} secondes !`,
-                        '🌟',
-                        'gold'
-                    );
+                    frenzyTimeLeft = 12 * (goldMult > 1 ? 1.5 : 1);
+                    showFullScreenAlert('🌟 FRÉNÉSIE TAURINE !', `Production x4 pendant ${Math.round(frenzyTimeLeft)}s !`, '🌟', 'gold');
                 } else {
-                    // 40% de chance : Bonus de canettes
-                    playToneSequence([523, 659, 784, 1046], 'triangle', 0.18);
-                    const goldMult = state.prestigeUpgrades.includes('p_gold') ? 2 : 1;
-                    const bonus = Math.max(150, Math.floor((getTotalCps() * 20 + getCpc() * 20) * goldMult));
+                    const bonus = Math.max(200, Math.floor((getTotalCps() * 30 + getCpc() * 25) * goldMult));
                     state.cans += bonus;
                     state.totalCansRun += bonus;
                     state.totalCansEver += bonus;
                     spawnFloatingText(e.clientX, e.clientY, '+' + formatNumber(bonus), '#ffd60a');
-                    showFullScreenAlert(
-                        '💰 JACKPOT PROMO FLASH !',
-                        `Vous avez récupéré +${formatNumber(bonus)} canettes Kong Strong d'un coup !`,
-                        '💰',
-                        'gold'
-                    );
+                    showFullScreenAlert('🌟 JACKPOT PROMO !', `+${formatNumber(bonus)} canettes ajoutées à votre stock !`, '💰', 'gold');
                 }
                 checkVictoryAndAchievements();
                 updateUI();
             });
         }
 
-        // ÉVÉNEMENTS ALÉATOIRES TOUTES LES ~2 MINUTES (8 ÉVÉNEMENTS VARIÉS)
-        let penUntil = 0, penMult = 1, penClickMult = 1;
+        // ÉVÉNEMENTS ALÉATOIRES TOUTES LES ~2 MINUTES
+        let penUntil = 0, penMult = 1, penClickMult = 1, _pp = false;
         const EVENTS = [
             {
-                icon: '🧾', title: 'CONTRÔLE FISCAL !', variant: 'danger',
-                msg: 'Vous payez 25% de vos canettes en stock et toute la production est stoppée pendant 25 secondes.',
-                run: () => { state.cans *= 0.75; state.taxesPaid++; penMult = 0; penClickMult = 1; penUntil = Date.now() + 25000; }
+                icon: '🧾', title: 'CONTRÔLE FISCAL !',
+                msg: 'Vous payez 20% de vos canettes en stock et la production est bloquée pendant 25s.',
+                run: () => { state.cans *= 0.80; state.taxesPaid++; penMult = 0; penClickMult = 1; penUntil = Date.now() + 25000; }
             },
             {
-                icon: '🚛', title: 'GRÈVE DES LIVREURS !', variant: 'danger',
-                msg: 'Blocage des entrepôts : production réduite de -85% pendant 45 secondes.',
-                run: () => { penMult = 0.15; penClickMult = 1; penUntil = Date.now() + 45000; }
+                icon: '🚛', title: 'GRÈVE DES LIVREURS !',
+                msg: 'Les camions sont à l’arrêt : production réduite de -80% pendant 45s.',
+                run: () => { penMult = 0.2; penClickMult = 1; penUntil = Date.now() + 45000; }
             },
             {
-                icon: '🦠', title: 'RAPPEL DE LOT DÉFECTUEUX !', variant: 'danger',
-                msg: 'Un lot mal scellé est retiré des rayons : vous perdez 35% de vos canettes en stock.',
-                run: () => { state.cans *= 0.65; penMult = 1; penClickMult = 1; penUntil = 0; }
+                icon: '🦠', title: 'RAPPEL DE LOT !',
+                msg: 'Un lot défectueux a été retiré : vous perdez 25% de vos canettes en stock.',
+                run: () => { state.cans *= 0.75; }
             },
             {
-                icon: '⚡', title: 'COUPURE DE COURANT AU RAYON FRAIS !', variant: 'danger',
-                msg: 'Les frigos sont hors service : production réduite de -75% pendant 40 secondes.',
-                run: () => { penMult = 0.25; penClickMult = 1; penUntil = Date.now() + 40000; }
+                icon: '🔌', title: 'COUPURE DE COURANT !',
+                msg: 'Les frigos et usines sont hors tension : production réduite de -75% pendant 35s.',
+                run: () => { penMult = 0.25; penClickMult = 1; penUntil = Date.now() + 35000; }
             },
             {
-                icon: '🐀', title: 'INVASION DANS L’ENTREPÔT !', variant: 'danger',
-                msg: 'Des rongeurs attaquent les palettes : -20% de stock et production -50% pendant 30 secondes.',
-                run: () => { state.cans *= 0.80; penMult = 0.5; penClickMult = 1; penUntil = Date.now() + 30000; }
+                icon: '🐀', title: 'INVASION DE RONGEURS !',
+                msg: 'Des rats caféinés ont grignoté 15% de votre stock et ralentissent la production de -50% pendant 40s.',
+                run: () => { state.cans *= 0.85; penMult = 0.5; penClickMult = 1; penUntil = Date.now() + 40000; }
             },
             {
-                icon: '🚔', title: 'INSPECTION DE LA DGCCRF !', variant: 'danger',
-                msg: 'Amende pour taux de caféine extrême : -30% du stock et puissance des clics divisée par 5 pendant 30s.',
-                run: () => { state.cans *= 0.70; penMult = 1; penClickMult = 0.2; penUntil = Date.now() + 30000; }
+                icon: '🧯', title: 'SURCHAUFFE DES CUVES !',
+                msg: 'Refroidissement d’urgence : clics et usines divisés par 2 (-50%) pendant 45s.',
+                run: () => { penMult = 0.5; penClickMult = 0.5; penUntil = Date.now() + 45000; }
             },
             {
-                icon: '📉', title: 'KRACH DU COURS DE LA TAURINE !', variant: 'danger',
-                msg: 'Pénurie mondiale d’ingrédients : production divisée par 4 (-75%) pendant 50 secondes.',
-                run: () => { penMult = 0.25; penClickMult = 1; penUntil = Date.now() + 50000; }
+                icon: '📉', title: 'KRACH DE LA TAURINE !',
+                msg: 'Pénurie mondiale de taurine : votre production est divisée par 4 (-75%) pendant 30s.',
+                run: () => { penMult = 0.25; penClickMult = 1; penUntil = Date.now() + 30000; }
             },
             {
-                icon: '🔥', title: 'SURCHAUFFE DES CUVES !', variant: 'danger',
-                msg: 'Maintenance d’urgence : production -60% pendant 35 secondes.',
-                run: () => { penMult = 0.40; penClickMult = 1; penUntil = Date.now() + 35000; }
+                icon: '📋', title: 'INSPECTION HYGIÈNE !',
+                msg: 'Audit surprise au rayon discount : production -60% pendant 40s.',
+                run: () => { penMult = 0.4; penClickMult = 1; penUntil = Date.now() + 40000; }
             }
         ];
 
         function scheduleEvent() {
-            // Toutes les ~2 minutes (entre 1m45s et 2m15s)
+            // Toutes les ~2 minutes (entre 105s et 135s)
             const delay = 105000 + Math.random() * 30000;
             setTimeout(() => {
                 if (!document.hidden && Date.now() > penUntil && state.totalCansRun > 1500 && !fsAlertActive) {
@@ -2061,17 +2016,17 @@
                     e.run();
                     _dirty = true;
                     playToneSequence([330, 262, 196], 'sawtooth', 0.25);
-                    showFullScreenAlert(e.title, e.msg, e.icon, e.variant);
+                    showFullScreenAlert(e.title, e.msg, e.icon, 'danger');
                 }
                 scheduleEvent();
             }, delay);
         }
 
-        // CASINO FORCÉ (pop-up bloquante, ~10-15 min)
+        // CASINO FORCÉ (pop-up bloquante)
         function scheduleForcedCasino() {
             setTimeout(() => {
                 const ov = byId('force-casino');
-                if (!document.hidden && state.cans >= 1000 && ov.classList.contains('hidden') && !casinoBusy && !state.casinoPending) {
+                if (!document.hidden && state.cans >= 1000 && ov.classList.contains('hidden') && !casinoBusy && !state.casinoPending && !fsAlertActive) {
                     setText('force-bet', formatNumber(Math.floor(state.cans * 0.5)));
                     ov.classList.remove('hidden');
                     ov.classList.add('flex');
@@ -2083,8 +2038,8 @@
         function forcedBet(c) {
             const ov = byId('force-casino');
             const bet = Math.floor(state.cans * 0.5);
-            const win = Math.random() < CASINO_WIN; // 30% de chance de gain garanti
-            const mult = 37 / 18; // Proportionnel aux 18 combinaisons Rouge/Noir
+            const win = Math.random() < CASINO_WIN; // 30% de chance de gagner
+            const mult = 37 / 18;
             const pool = [...Array(37).keys()].filter(x => (x > 0 && (c === 'red') === ROUL_REDS.has(x)) === win);
             const n = pool[Math.floor(Math.random() * pool.length)];
 
@@ -2093,7 +2048,7 @@
                 const profit = Math.floor(bet * (mult - 1));
                 state.cans += profit;
                 state.casinoWins++;
-                showFullScreenAlert('🎰 GAGNÉ AU CASINO !', `Le ${n} sort ! Gain proportionnel x${mult.toFixed(2)} : +${formatNumber(profit)} canettes nettes !`, '💰', 'success');
+                showFullScreenAlert('🎰 GAGNÉ AU CASINO !', `Le ${n} sort : mise x${mult.toFixed(2)}, +${formatNumber(profit)} canettes nettes !`, '💰', 'success');
                 playToneSequence([523, 659, 784, 1046], 'triangle', 0.2);
             } else {
                 state.cans -= bet;
@@ -2109,7 +2064,6 @@
             updateUI();
         }
 
-        // KONAMI CODE
         function initKonami() {
             const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
             let i = 0;
@@ -2127,7 +2081,7 @@
 
         function scheduleGoldenCan() {
             const mult = state.upgrades.includes('g_freq') ? 0.75 : 1;
-            const delay = (55000 + Math.random() * 40000) * mult;
+            const delay = (45000 + Math.random() * 45000) * mult;
             setTimeout(() => { spawnGoldenCan(); scheduleGoldenCan(); }, delay);
         }
 
@@ -2147,7 +2101,6 @@
                     state.achievements.push(a.id);
                     unlockedAny = true;
                     playToneSequence([587, 880], 'sine', 0.2);
-                    // Les succès restent en bas à droite dans #toast-container !
                     showAchievementToast('Succès Débloqué (+2%)', `${a.icon} ${a.name}`, '🏆');
                 }
             });
@@ -2420,14 +2373,14 @@
         }
 
         // =========================================================================
-        // 9. OPTIMISATION UI (60 FPS) + CASINO (30% GAIN & ROULETTE PROPORTIONNELLE)
+        // 9. OPTIMISATION UI & CASINO (30% GAIN + ROULETTE PROPORTIONNELLE AUX COMBINAISONS)
         // =========================================================================
         const _el = {};
         function byId(id) { return _el[id] || (_el[id] = document.getElementById(id)); }
         function setText(id, t) { const e = byId(id); if (e && e.textContent !== t) e.textContent = t; }
         function setW(id, v) { const e = byId(id); if (e && e.style.width !== v) e.style.width = v; }
 
-        // Mise à jour 60 FPS : la barre du haut affiche state.totalCansRun (se reset visuellement au Prestige)
+        // Mise à jour 60 FPS : la barre du haut suit totalCansRun (se reset au Prestige)
         function updateFast() {
             const cps = getTotalCps();
             setText('global-cans-text', formatGlobalCans(state.totalCansRun));
@@ -2439,36 +2392,50 @@
             setText('cans-count', formatNumber(state.cans));
             setText('cps-display', formatNumber(cps));
             setText('cpc-display', formatNumber(getCpc()));
-            setText('stat-run-cans', formatNumber(state.totalCansRun));
+            setText('stat-ever-cans', formatNumber(state.totalCansEver));
             setW('fever-bar', Math.min(100, feverCharge).toFixed(1) + '%');
             setText('fever-status-text', feverActive ? `ACTIF (${Math.ceil(feverTimeLeft)}s)` : `${Math.floor(feverCharge)}%`);
         }
 
-        // ----- CASINO (30% GAIN GARANTI, ROULETTE PROPORTIONNELLE AUX COMBINAISONS) -----
+        // ----- CASINO -----
         const ROUL_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
         const ROUL_REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
-        // combos = nombre de numéros gagnants parmi les 37 cases (0 à 36) -> multiplicateur = 37 / combos
+
+        // Multiplicateur proportionnel au nombre de combinaisons gagnantes sur 37 cases (37 / combos)
         const ROUL_BETS = [
-            { id: 'red',   label: '🔴 Rouge',   combos: 18, test: n => ROUL_REDS.has(n) },
-            { id: 'black', label: '⚫ Noir',    combos: 18, test: n => n > 0 && !ROUL_REDS.has(n) },
-            { id: 'even',  label: 'Pair',       combos: 18, test: n => n > 0 && n % 2 === 0 },
-            { id: 'odd',   label: 'Impair',     combos: 18, test: n => n % 2 === 1 },
-            { id: 'd1',    label: '1-12',       combos: 12, test: n => n >= 1 && n <= 12 },
-            { id: 'd2',    label: '13-24',      combos: 12, test: n => n >= 13 && n <= 24 },
-            { id: 'd3',    label: '25-36',      combos: 12, test: n => n >= 25 },
+            { id: 'red',   label: '🔴 Rouge',  combos: 18, test: n => ROUL_REDS.has(n) },
+            { id: 'black', label: '⚫ Noir',   combos: 18, test: n => n > 0 && !ROUL_REDS.has(n) },
+            { id: 'even',  label: 'Pair',      combos: 18, test: n => n > 0 && n % 2 === 0 },
+            { id: 'odd',   label: 'Impair',    combos: 18, test: n => n % 2 === 1 },
+            { id: 'd1',    label: '1-12',      combos: 12, test: n => n >= 1 && n <= 12 },
+            { id: 'd2',    label: '13-24',     combos: 12, test: n => n >= 13 && n <= 24 },
+            { id: 'd3',    label: '25-36',     combos: 12, test: n => n >= 25 },
             { id: 'num',   label: '🎯 Numéro', combos: 1,  test: (n, pick) => n === pick }
         ];
-        const SLOT_SYMS = [['🍒', 32, 2.5], ['🍋', 26, 4], ['🔔', 19, 7], ['⭐', 13, 12], ['💎', 7, 30], ['7️⃣', 3, 100]];
+        const SLOT_SYMS = [
+            ['🍒', 32, 2.5],
+            ['🍋', 25, 4],
+            ['🔔', 18, 7],
+            ['⭐', 13, 12],
+            ['💎', 8,  30],
+            ['7️⃣', 4,  100]
+        ];
+        const CASINO_WIN = 0.30; // 30% de chance de victoire garantie !
         let casinoBusy = false, rouletteBet = 'red', rouletteRot = 0;
 
-        const CASINO_WIN = 0.30; // 30% de gain garanti !
+        function getRouletteMult(def) {
+            return 37 / def.combos;
+        }
+        function formatMult(m) {
+            return Number.isInteger(m) ? `x${m}` : `x${m.toFixed(2)}`;
+        }
         function casinoMin() { return Math.max(100, getTotalCps() * 100); }
         function casinoBet() { return Math.floor(state.cans * (parseInt(byId('casino-pct').value, 10) || 100) / 100); }
         function casinoCanPlay() { return !casinoBusy && !state.casinoPending && state.cans >= casinoMin(); }
 
         function casinoStart(mult, bet) {
             casinoBusy = true;
-            state.casinoPending = { pay: Math.floor(bet * mult), mult: mult, loss: mult <= 0, jack: mult >= 30 };
+            state.casinoPending = { pay: Math.floor(bet * mult), loss: mult <= 0, jack: mult >= 30 };
             state.cans -= bet;
             state.casinoSpins++;
             saveGame(false);
@@ -2483,13 +2450,13 @@
             casinoBusy = false;
             if (p.loss) {
                 state.casinoDebuffUntil = Date.now() + 60000;
-                showFullScreenAlert('💸 PERDU AU CASINO !', 'Votre mise est perdue et votre production est réduite de -50% pendant 1 minute.', '🎰', 'danger');
+                showFullScreenAlert('💸 PERDU AU CASINO !', 'Mise perdue et production réduite de -50% pendant 1 minute.', '🎰', 'danger');
                 playToneSequence([330, 262, 196], 'sawtooth', 0.2);
             } else {
                 state.cans += p.pay;
                 state.casinoWins++;
                 if (p.jack) state.casinoJackpots++;
-                showFullScreenAlert('🎰 GAGNÉ AU CASINO !', `Jackpot ! Vous remportez +${formatNumber(p.pay)} canettes (gain x${Number(p.mult.toFixed(2))}) !`, '💰', 'success');
+                showFullScreenAlert('🎰 GAGNÉ AU CASINO !', `+${formatNumber(p.pay)} canettes remportées !`, '💰', 'success');
                 playToneSequence([523, 659, 784, 1046, 1318], 'triangle', 0.2);
             }
             _dirty = true;
@@ -2503,9 +2470,9 @@
             if (!casinoCanPlay()) return;
             const bet = casinoBet();
             const def = ROUL_BETS.find(b => b.id === rouletteBet);
+            const mult = getRouletteMult(def);
             const pick = Math.max(0, Math.min(36, parseInt(byId('roulette-num').value, 10) || 0));
             const win = Math.random() < CASINO_WIN; // 30% de gain garanti
-            const mult = 37 / def.combos;           // Proportionnel au nombre de combinaisons (37 / nb cases)
             const pool = ROUL_ORDER.map((x, i) => i).filter(i => !!def.test(ROUL_ORDER[i], pick) === win);
             const k = pool[Math.floor(Math.random() * pool.length)];
             const n = ROUL_ORDER[k];
@@ -2519,11 +2486,11 @@
             const r = byId('roulette-result');
             r.textContent = '…';
             r.style.color = '';
-            setText('roulette-msg', `La bille tourne (gain potentiel : x${Number(mult.toFixed(2))})…`);
+            setText('roulette-msg', `La bille tourne… (${def.combos}/37 cases • Gain potentiel ${formatMult(mult)})`);
             setTimeout(() => {
                 r.textContent = n;
                 r.style.color = n === 0 ? '#22c55e' : ROUL_REDS.has(n) ? '#ef4444' : '#e2e8f0';
-                setText('roulette-msg', win ? `🎉 Le ${n} sort : gagné x${Number(mult.toFixed(2))} !` : `Le ${n} sort : perdu…`);
+                setText('roulette-msg', win ? `🎉 Le ${n} sort : gagné ${formatMult(mult)} !` : `Le ${n} sort : perdu…`);
                 casinoSettle();
             }, 4300);
         }
@@ -2537,10 +2504,10 @@
         function playSlots() {
             if (!casinoCanPlay()) return;
             const bet = casinoBet();
-            const W = Math.random() < CASINO_WIN; // 30% de gain garanti
+            const win = Math.random() < CASINO_WIN; // 30% de gain garanti
             const S = pickSym();
-            const res = W ? [S, S, S] : SLOT_SYMS.slice().sort(() => Math.random() - 0.5).slice(0, 3);
-            const mult = W ? S[2] : 0;
+            const res = win ? [S, S, S] : SLOT_SYMS.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+            const mult = win ? S[2] : 0;
 
             casinoStart(mult, bet);
             setText('slots-msg', 'Les rouleaux tournent…');
@@ -2551,7 +2518,7 @@
                 r.textContent = res[i][0];
                 playClickSound();
                 if (i === 2) {
-                    setText('slots-msg', mult > 0 ? `🎉 JACKPOT ${res[0][0]} ! Gain x${mult}` : 'Perdu…');
+                    setText('slots-msg', mult > 0 ? `🎉 JACKPOT ${S[0]}${S[0]}${S[0]} ! Gain x${mult}` : 'Perdu…');
                     casinoSettle();
                 }
             }, 1200 + i * 650));
@@ -2570,9 +2537,8 @@
             const box = byId('roulette-bets');
             ROUL_BETS.forEach(b => {
                 const el = document.createElement('button');
-                const multDisplay = Number((37 / b.combos).toFixed(2));
                 el.dataset.bet = b.id;
-                el.textContent = `${b.label} (x${multDisplay})`;
+                el.textContent = `${b.label} (${formatMult(getRouletteMult(b))})`;
                 el.onclick = () => { rouletteBet = b.id; paintBets(); };
                 box.appendChild(el);
             });
@@ -2588,7 +2554,7 @@
             setText('casino-bet', formatNumber(casinoBet()));
             setText('casino-debuff', left > 0 ? `💸 Production -50% (${left}s)` : 'Aucune pénalité');
             setText('casino-stats', `${state.casinoWins} gagnés / ${state.casinoSpins} paris`);
-            setText('casino-min-hint', can ? `Prêt à parier : ${formatNumber(casinoBet())} canettes engagées (30% de chance de gagner).` : (casinoBusy || state.casinoPending) ? 'Pari en cours…' : `Minimum requis pour jouer : ${formatNumber(casinoMin())} canettes`);
+            setText('casino-min-hint', can ? `Prêt à parier : ${formatNumber(casinoBet())} canettes engagées (30% de gain).` : (casinoBusy || state.casinoPending) ? 'Pari en cours…' : `Minimum requis pour jouer : ${formatNumber(casinoMin())} canettes`);
             byId('btn-roulette').disabled = !can;
             byId('btn-slots').disabled = !can;
         }
@@ -2596,7 +2562,7 @@
         function updateUI() {
             const cps = getTotalCps();
 
-            // 1. GRAND COMPTEUR DE MANCHE (RESET VISUELLEMENT AU PRESTIGE)
+            // 1. GRAND COMPTEUR DE MANCHE (RESET AU PRESTIGE)
             document.getElementById('global-cans-text').textContent = formatGlobalCans(state.totalCansRun);
             document.getElementById('global-cps-live').textContent = formatNumber(cps);
 
@@ -2613,7 +2579,7 @@
             document.getElementById('cans-count').textContent = formatNumber(state.cans);
             document.getElementById('cps-display').textContent = formatNumber(cps);
             document.getElementById('cpc-display').textContent = formatNumber(getCpc());
-            document.getElementById('stat-run-cans').textContent = formatNumber(state.totalCansRun);
+            document.getElementById('stat-ever-cans').textContent = formatNumber(state.totalCansEver);
             document.getElementById('stat-total-clicks').textContent = state.totalClicks.toLocaleString('fr-FR');
             document.getElementById('stat-flavor-bonus').textContent = '+' + getFlavorBonusPct() + '%';
 
@@ -2658,12 +2624,10 @@
                 document.getElementById('golden-malus-timer').textContent = gmLeft;
             } else bGm.classList.add('hidden');
 
-            const pl = Math.ceil((penUntil - Date.now()) / 1000);
-            const bEv = document.getElementById('badge-event');
+            const pl = Math.ceil((penUntil - Date.now()) / 1000), bEv = document.getElementById('badge-event');
             if (pl > 0) { bEv.classList.remove('hidden'); document.getElementById('event-timer').textContent = pl; } else bEv.classList.add('hidden');
 
-            const bCas = document.getElementById('badge-casino');
-            const cl = Math.ceil((state.casinoDebuffUntil - Date.now()) / 1000);
+            const bCas = document.getElementById('badge-casino'), cl = Math.ceil((state.casinoDebuffUntil - Date.now()) / 1000);
             if (cl > 0) { bCas.classList.remove('hidden'); document.getElementById('casino-timer').textContent = cl; } else bCas.classList.add('hidden');
 
             const bFrenzy = document.getElementById('badge-frenzy');
@@ -2674,7 +2638,7 @@
         }
 
         // =========================================================================
-        // 10. MODALES, SAUVEGARDE, EXPORT / IMPORT
+        // 10. MODALES, SAUVEGARDE, EXPORT / IMPORT & ÉCRAN DE CHARGEMENT
         // =========================================================================
         let modalCb = null;
         function openModal(title, msg, onConfirm) {
@@ -2694,7 +2658,7 @@
             if (window._rs) return;
             try {
                 localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-                if (notify) showFullScreenAlert('PARTIE SAUVEGARDÉE !', 'Votre progression a bien été enregistrée dans votre navigateur.', '💾', 'info');
+                if (notify) showFullScreenAlert('Sauvegarde Réussie', 'Votre progression a bien été enregistrée dans le navigateur !', '💾', 'info');
             } catch (e) { console.error(e); }
         }
 
@@ -2710,6 +2674,37 @@
             } catch (e) { state = getDefaultState(); }
         }
 
+        function runLoadingScreen() {
+            const screen = document.getElementById('loading-screen');
+            const bar = document.getElementById('loading-bar');
+            const pct = document.getElementById('loading-pct');
+            const tip = document.getElementById('loading-tip');
+            const tips = [
+                '🐒 Réveil du Kong et mise au frais des canettes à 2°C...',
+                '🍌 Distribution de bananes énergisantes aux livreurs...',
+                '⚡ Calibration des réacteurs de taurine pure...',
+                '🦍 Le Kong est prêt ! À vous de jouer !'
+            ];
+            let progress = 10;
+            const stepInt = setInterval(() => {
+                progress = Math.min(100, progress + 18 + Math.floor(Math.random() * 14));
+                bar.style.width = progress + '%';
+                pct.textContent = progress + '%';
+                if (progress >= 35 && progress < 65) tip.textContent = tips[1];
+                else if (progress >= 65 && progress < 95) tip.textContent = tips[2];
+                else if (progress >= 95) tip.textContent = tips[3];
+
+                if (progress >= 100) {
+                    clearInterval(stepInt);
+                    setTimeout(() => {
+                        screen.style.opacity = '0';
+                        screen.style.pointerEvents = 'none';
+                        setTimeout(() => screen.remove(), 520);
+                    }, 220);
+                }
+            }, 140);
+        }
+
         // =========================================================================
         // 11. BOUCLE DE JEU 60 FPS
         // =========================================================================
@@ -2719,7 +2714,6 @@
         function gameLoop(now) {
             const dt = Math.max(0, Math.min(3600, (now - lastTick) / 1000));
             lastTick = now;
-
             const dbf = Date.now() < state.casinoDebuffUntil;
             const gmal = Date.now() < state.goldenMalusUntil;
             const pn = Date.now() < penUntil;
@@ -2768,36 +2762,6 @@
             requestAnimationFrame(gameLoop);
         }
 
-        // Animation de l'écran de chargement au singe
-        function runLoadingScreen() {
-            const screen = document.getElementById('loading-screen');
-            const bar = document.getElementById('loading-bar');
-            const pctEl = document.getElementById('loading-pct');
-            const tipEl = document.getElementById('loading-tip');
-            const tips = [
-                '🐒 Réveil du Kong et mise au frais des canettes à 2°C...',
-                '🦍 Calibration des lignes de taurine haute pression...',
-                '⚡ Remplissage des rayons Lidl en cours...',
-                '🚀 Prêt pour l’Ascension vers 10¹⁰⁰ !'
-            ];
-            let progress = 10;
-            const interval = setInterval(() => {
-                progress = Math.min(100, progress + 18);
-                bar.style.width = progress + '%';
-                pctEl.textContent = progress + '%';
-                const tipIdx = Math.min(tips.length - 1, Math.floor((progress / 100) * tips.length));
-                tipEl.textContent = tips[tipIdx];
-                if (progress >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        screen.style.opacity = '0';
-                        screen.style.pointerEvents = 'none';
-                        setTimeout(() => screen.classList.add('hidden'), 500);
-                    }, 220);
-                }
-            }, 180);
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
             runLoadingScreen();
             loadGame();
@@ -2810,13 +2774,11 @@
             document.getElementById('can-button').addEventListener('click', handleCanClick);
             initCasino();
 
-            // Fermeture notification plein écran
+            // Fermeture notification plein écran uniquement via le bouton OK, la croix ✕ ou Échap (pas en cliquant à côté)
             document.getElementById('fs-notif-close').addEventListener('click', dismissFullScreenAlert);
-            document.getElementById('fullscreen-notif-overlay').addEventListener('click', (e) => {
-                if (e.target.id === 'fullscreen-notif-overlay') dismissFullScreenAlert();
-            });
+            document.getElementById('fs-notif-cross').addEventListener('click', dismissFullScreenAlert);
             document.addEventListener('keydown', (e) => {
-                if (fsAlertActive && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+                if (fsAlertActive && e.key === 'Escape') {
                     e.preventDefault();
                     dismissFullScreenAlert();
                 }
@@ -2867,7 +2829,7 @@
                 const ta = document.getElementById('save-code-area');
                 ta.select();
                 document.execCommand('copy');
-                showFullScreenAlert('CODE COPIÉ !', 'Votre code de sauvegarde a été copié dans le presse-papiers.', '📋', 'info');
+                showFullScreenAlert('Code Copié !', 'Votre code de sauvegarde a été copié dans le presse-papiers.', '📋', 'info');
             });
             document.getElementById('btn-import-save').addEventListener('click', () => {
                 try {
@@ -2884,9 +2846,9 @@
                     renderActiveTab();
                     updateUI();
                     saveOv.classList.add('hidden'); saveOv.classList.remove('flex');
-                    showFullScreenAlert('IMPORT RÉUSSI !', 'Votre sauvegarde a été chargée avec succès.', '📥', 'success');
+                    showFullScreenAlert('Import Réussi !', 'Votre sauvegarde a été chargée avec succès.', '📥', 'success');
                 } catch (e) {
-                    showFullScreenAlert('ERREUR D’IMPORT', 'Le code de sauvegarde collé est invalide.', '❌', 'danger');
+                    showFullScreenAlert('Erreur d’Import', 'Le code de sauvegarde saisi est invalide.', '❌', 'danger');
                 }
             });
 
@@ -2894,7 +2856,7 @@
             document.getElementById('btn-reset').addEventListener('click', () => {
                 openModal(
                     '🗑️ Réinitialisation Complète ?',
-                    'Attention : cela effacera TOUTE votre progression, y compris vos Cristaux de Taurine, vos Succès et toute votre Boutique.',
+                    'Attention : cela effacera TOUTE votre progression, y compris le compteur 10¹⁰⁰, vos Cristaux de Taurine, vos Succès et toute votre Boutique.',
                     () => {
                         window._rs = true;
                         localStorage.removeItem(SAVE_KEY);
@@ -2913,7 +2875,9 @@
             if (state.casinoPending) casinoSettle();
             renderActiveTab();
             updateUI();
-            setInterval(() => saveGame(false), 15000);
+            setInterval(() => saveGame(false), 10000);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(false); });
+            window.addEventListener('beforeunload', () => saveGame(false));
             scheduleEvent();
             scheduleForcedCasino();
             initKonami();
