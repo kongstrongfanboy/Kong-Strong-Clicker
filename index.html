@@ -448,13 +448,13 @@
             <!-- Indicateurs actifs -->
             <div class="flex items-center gap-2 flex-wrap">
                 <div id="badge-frenzy" class="hidden px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-bold font-tech animate-pulse">
-                    🌟 FRÉNÉSIE x4 (<span id="frenzy-timer">12</span>s)
+                    🌟 FRÉNÉSIE x4 (<span id="frenzy-timer">40</span>s)
                 </div>
                 <div id="badge-fever" class="hidden px-3 py-1 rounded-full bg-red-600/25 border border-red-500 text-red-300 text-xs font-bold font-tech animate-pulse">
                     🔥 SURCHARGE x<span id="fever-mult-badge">2</span> (<span id="fever-timer">10</span>s)
                 </div>
                 <div id="badge-golden-malus" class="hidden px-3 py-1 rounded-full bg-lime-950/70 border border-lime-500 text-lime-300 text-xs font-bold font-tech animate-pulse">
-                    🤢 CANETTE PÉRIMÉE -50% (<span id="golden-malus-timer">60</span>s)
+                    🤢 CANETTE PÉRIMÉE -50% (<span id="golden-malus-timer">20</span>s)
                 </div>
                 <div id="badge-event" class="hidden px-3 py-1 rounded-full bg-orange-900/40 border border-orange-500 text-orange-300 text-xs font-bold font-tech animate-pulse">
                     <span id="event-badge-icon">🧾</span> <span id="event-badge-label">ÉVÉNEMENT</span> (<span id="event-timer">0</span>s)
@@ -979,22 +979,42 @@
 
         // 32 GÉNÉRATEURS RÉÉQUILIBRÉS
         const GENERATORS_DATA = [
-            { id: 'coin',        name: 'Pièce de 50cts',             icon: '🪙', baseCps: 0.2,      baseCost: 25,        desc: 'Trouvée au fond d’une poche pour une canette fraîche.' },
-            { id: 'cart',        name: 'Chariot Lidl',               icon: '🛒', baseCps: 1.5,      baseCost: 250,       desc: 'Un chariot rempli à ras bord de packs de 6.' },
-            { id: 'pallet',      name: 'Palette de Canettes',        icon: '📦', baseCps: 10,       baseCost: 3000,      desc: 'Une palette entière filmée prête pour la tête de gondole.' },
-            { id: 'truck',       name: 'Camion Frigorifique',        icon: '🚚', baseCps: 70,       baseCost: 45000,     desc: 'Livraison express à 2°C directement depuis la plateforme.' },
-            { id: 'warehouse',   name: 'Entrepôt Régional',          icon: '🏢', baseCps: 500,      baseCost: 750000,    desc: 'Des allées infinies de racks remplis de Kong Strong.' },
-            { id: 'factory',     name: 'Usine de Taurine',           icon: '🏭', baseCps: 4000,     baseCost: 1.5e7,     desc: 'Des lignes haute cadence tournant 24h/24.' },
-            { id: 'pipeline',    name: 'Pipeline Caféiné',           icon: '🛢️', baseCps: 35000,    baseCost: 3.5e8,     desc: 'Achemine la Kong Strong sous pression à travers le continent.' },
-            { id: 'plant',       name: 'Centrale Énergétique Kong',  icon: '⚛️', baseCps: 3.5e5,    baseCost: 9e9,       desc: 'Synthèse atomique de caféine et vitamines B.' },
-            { id: 'station',     name: 'Station Orbitale Lidl',      icon: '🛰️', baseCps: 4.5e6,    baseCost: 3e11,      desc: 'Largage orbital de canettes partout sur Terre.' },
-            { id: 'dyson',       name: 'Sphère de Dyson Caféinée',   icon: '☀️', baseCps: 7e7,      baseCost: 1.2e13,    desc: 'Capte l’énergie d’une étoile pour produire de la taurine.' },
-            { id: 'singularity', name: 'Singularité Taurine',        icon: '🌀', baseCps: 1.5e9,    baseCost: 6e14,      desc: 'Compression infinie de caféine dans un point quantique.' },
-            { id: 'forge',       name: 'Forge Stellaire Kong',       icon: '🔥', baseCps: 4e10,     baseCost: 3.5e16,    desc: 'Forgeant des constellations entières de canettes glacées.' },
-            { id: 'network',     name: 'Réseau Galactique Discount', icon: '🌠', baseCps: 1.4e12,   baseCost: 2.5e18,    desc: 'Livraison supraluminique dans toute la Voie Lactée.' },
-            { id: 'blackhole',   name: 'Trou Noir de Caféine',       icon: '🕳️', baseCps: 7e13,     baseCost: 2.5e20,    desc: 'Convertit la matière noire en boisson énergisante pure.' },
-            { id: 'spacetime',   name: 'Tissu Spatio-Temporel Kong', icon: '⏳', baseCps: 8e15,     baseCost: 4e22,      desc: 'Plie le temps pour récolter les canettes du futur.' },
-            { id: 'multiverse',  name: 'Multivers Kong Strong Infini',icon:'🌌', baseCps: 1.2e18,   baseCost: 8e24,      desc: 'Importe des quintillions de canettes d’univers parallèles.' }
+            { id: 'coin',        name: 'Pièce de 50cts',             icon: '🪙', baseCps: 3.8,       baseCost: 25,         desc: 'Trouvée au fond d’une poche pour une canette fraîche.' },
+            { id: 'cart',        name: 'Chariot Lidl',               icon: '🛒', baseCps: 33,        baseCost: 400,        desc: 'Un chariot rempli à ras bord de packs de 6.' },
+            { id: 'pallet',      name: 'Palette de Canettes',        icon: '📦', baseCps: 400,       baseCost: 8900,       desc: 'Une palette entière filmée prête pour la tête de gondole.' },
+            { id: 'truck',       name: 'Camion Frigorifique',        icon: '🚚', baseCps: 6900,      baseCost: 280000,     desc: 'Livraison express à 2°C directement depuis la plateforme.' },
+            { id: 'warehouse',   name: 'Entrepôt Régional',          icon: '🏢', baseCps: 180000,    baseCost: 1.3e7,      desc: 'Des allées infinies de racks remplis de Kong Strong.' },
+            { id: 'factory',     name: 'Usine de Taurine',           icon: '🏭', baseCps: 5.9e6,     baseCost: 7.9e8,      desc: 'Des lignes haute cadence tournant 24h/24.' },
+            { id: 'pipeline',    name: 'Pipeline Caféiné',           icon: '🛢️', baseCps: 2.9e8,     baseCost: 7e10,       desc: 'Achemine la Kong Strong sous pression à travers le continent.' },
+            { id: 'plant',       name: 'Centrale Énergétique Kong',  icon: '⚛️', baseCps: 2e10,      baseCost: 8.9e12,     desc: 'Synthèse atomique de caféine et vitamines B.' },
+            { id: 'station',     name: 'Station Orbitale Lidl',      icon: '🛰️', baseCps: 2e12,      baseCost: 1.6e15,     desc: 'Largage orbital de canettes partout sur Terre.' },
+            { id: 'dyson',       name: 'Sphère de Dyson Caféinée',   icon: '☀️', baseCps: 4.8e14,    baseCost: 4e17,       desc: 'Capte l’énergie d’une étoile pour produire de la taurine.' },
+            { id: 'singularity', name: 'Singularité Taurine',        icon: '🌀', baseCps: 1.7e17,    baseCost: 1.4e20,     desc: 'Compression infinie de caféine dans un point quantique.' },
+            { id: 'forge',       name: 'Forge Stellaire Kong',       icon: '🔥', baseCps: 8.4e19,    baseCost: 7e22,       desc: 'Forgeant des constellations entières de canettes glacées.' },
+            { id: 'network',     name: 'Réseau Galactique Discount', icon: '🌠', baseCps: 6e22,      baseCost: 5e25,       desc: 'Livraison supraluminique dans toute la Voie Lactée.' },
+            { id: 'blackhole',   name: 'Trou Noir de Caféine',       icon: '🕳️', baseCps: 6e25,      baseCost: 5e28,       desc: 'Convertit la matière noire en boisson énergisante pure.' },
+            { id: 'spacetime',   name: 'Tissu Spatio-Temporel Kong', icon: '⏳', baseCps: 8.4e28,    baseCost: 7e31,       desc: 'Plie le temps pour récolter les canettes du futur.' },
+            { id: 'multiverse',  name: 'Multivers Kong Strong Infini',icon:'🌌', baseCps: 1.7e32,    baseCost: 1.4e35,     desc: 'Importe des quintillions de canettes d’univers parallèles.' }
+        ];
+
+        // Économie des 16 paliers cosmiques [production/s, coût de base] : calibrée par simulation (joueur rapide ≈ 30 min jusqu'à 10^100)
+        const EXTRA_TIERS_ECON = [
+            [4.8e35, 4e38],
+            [1.9e39, 1.6e42],
+            [1.1e43, 8.9e45],
+            [7.6e46, 6.3e49],
+            [5.3e50, 4.4e53],
+            [3.8e54, 3.2e57],
+            [2.6e58, 2.2e61],
+            [1.9e62, 1.6e65],
+            [1.3e66, 1.1e69],
+            [9.5e69, 7.9e72],
+            [6.7e73, 5.6e76],
+            [4.8e77, 4e80],
+            [3.4e81, 2.8e84],
+            [2.4e85, 2e88],
+            [1.7e89, 1.4e92],
+            [1.2e93, 1e96]
         ];
 
         // 16 TIERS COSMIQUES SUPPLÉMENTAIRES POUR ATTEINDRE 10^100
@@ -1017,8 +1037,8 @@
             ['googol',     'Machine à Googol',               '🧿', 'Produit des canettes à l’échelle du nombre ultime.']
         ].forEach((t, i) => GENERATORS_DATA.push({
             id: t[0], name: t[1], icon: t[2], desc: t[3],
-            baseCps: 1.2e18 * Math.pow(1200, i + 1),
-            baseCost: 8e24 * Math.pow(6000, i + 1)
+            baseCps: EXTRA_TIERS_ECON[i][0],
+            baseCost: EXTRA_TIERS_ECON[i][1]
         }));
 
         // 8 SAVEURS / COULEURS DE CANETTE (RÉINITIALISÉES AU PRESTIGE)
@@ -1235,6 +1255,7 @@
                 upgrades: [],
                 unlockedFlavors: ['original'],
                 activeFlavor: 'original',
+                flavorNotified: [],   // saveurs déjà signalées comme disponibles (réinitialisé au prestige)
                 // Prestige (conservé)
                 crystals: 0,
                 crystalsEarned: 0,
@@ -1397,7 +1418,7 @@
                 if (state.prestigeUpgrades.includes(pid)) mult *= PROD_MULT[pid];
             }
             if (casinoDebuff) mult *= 0.5;            // Malus casino : -50%
-            if (goldenMalusActive) mult *= 0.5;       // Malus canette volante périmée : -50% (1 min)
+            if (goldenMalusActive) mult *= 0.5;       // Malus canette volante périmée : -50% (20 s)
             if (Date.now() < penUntil) mult *= penMult; // Événements aléatoires
 
             if (feverActive) mult *= getFeverMultiplier(); // x2 de base
@@ -1439,7 +1460,7 @@
             return (_cpcBase * _mult + _cps * _cpcPct) * clickPen;
         }
 
-        const GEN_COST_RATE = 1.22;
+        const GEN_COST_RATE = 1.12;
         function getGeneratorCost(genData, owned, amount) {
             if (amount === 1) return Math.floor(genData.baseCost * Math.pow(GEN_COST_RATE, owned));
             const first = genData.baseCost * Math.pow(GEN_COST_RATE, owned);
@@ -1475,6 +1496,7 @@
             ['upgrades','unlockedFlavors','prestigeUpgrades','ownedThemes','ownedAccessories','activeAccessories','ownedEffects','activeEffects','achievements'].forEach(k => {
                 if (!Array.isArray(state[k])) state[k] = def[k];
             });
+            if (!Array.isArray(state.flavorNotified)) state.flavorNotified = [];
             state.totalCansEver = Math.max(state.totalCansEver, state.totalCansRun);
             state.crystalsEarned = getCrystalsEarned();
             if (state.casinoPending && typeof state.casinoPending.pay !== 'number') state.casinoPending = null;
@@ -1546,25 +1568,31 @@
             }
         }
 
-        // Toast compact en bas à droite : RÉSERVÉ UNIQUEMENT AUX SUCCÈS
-        function showAchievementToast(title, message, icon = '🏆') {
+        // Toast compact en bas à droite (non bloquant) : succès débloqués & nouvelles saveurs disponibles
+        const TOAST_TONES = {
+            emerald: { border: 'border-emerald-400/80', title: 'text-emerald-300' },
+            sky:     { border: 'border-sky-400/80',     title: 'text-sky-300' }
+        };
+        function showAchievementToast(title, message, icon = '🏆', opts = {}) {
             const container = document.getElementById('toast-container');
+            const tone = TOAST_TONES[opts.tone] || TOAST_TONES.emerald;
             const toast = document.createElement('div');
-            toast.className = 'toast-enter pointer-events-auto bg-[#111827]/95 backdrop-blur-md border border-emerald-400/80 rounded-xl p-3 shadow-2xl flex items-start gap-2.5';
+            toast.className = `toast-enter pointer-events-auto bg-[#111827]/95 backdrop-blur-md border ${tone.border} rounded-xl p-3 shadow-2xl flex items-start gap-2.5` + (opts.onClick ? ' cursor-pointer' : '');
             toast.innerHTML = `
                 <div class="text-xl leading-none mt-0.5">${icon}</div>
                 <div class="flex-1 min-w-0">
-                    <div class="font-tech font-bold text-xs text-emerald-300 uppercase tracking-wide">${title}</div>
+                    <div class="font-tech font-bold text-xs ${tone.title} uppercase tracking-wide">${title}</div>
                     <div class="text-xs text-slate-200 mt-0.5">${message}</div>
                 </div>
             `;
+            if (opts.onClick) toast.addEventListener('click', () => { opts.onClick(); toast.remove(); });
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateX(30px)';
                 setTimeout(() => toast.remove(), 320);
-            }, 4000);
+            }, opts.duration || 4000);
         }
 
         // Notification PLEIN ÉCRAN (file d'attente, fermée uniquement par croix ✕, bouton OK ou Échap)
@@ -1928,13 +1956,13 @@
                 el.remove();
                 state.goldenClicked += 1;
 
-                // 20% de chance de provoquer un malus de 1 minute (-50% production)
+                // 20% de chance de provoquer un malus de 20 secondes (-50% production)
                 if (Math.random() < 0.20) {
-                    state.goldenMalusUntil = Date.now() + 60000;
+                    state.goldenMalusUntil = Date.now() + 20000;
                     _dirty = true;
                     playToneSequence([311, 233, 174], 'sawtooth', 0.24);
-                    spawnFloatingText(e.clientX, e.clientY, 'MALUS -50% (1 min) !', '#84cc16');
-                    showFullScreenAlert('🤢 CANETTE PÉRIMÉE !', 'Pas de chance ! Cette canette volante était périmée : production réduite de -50% pendant 1 minute.', '🤢', 'danger');
+                    spawnFloatingText(e.clientX, e.clientY, 'MALUS -50% (20 s) !', '#84cc16');
+                    showFullScreenAlert('🤢 CANETTE PÉRIMÉE !', 'Pas de chance ! Cette canette volante était périmée : production réduite de -50% pendant 20 secondes.', '🤢', 'danger');
                     checkVictoryAndAchievements();
                     updateUI();
                     return;
@@ -1946,7 +1974,7 @@
 
                 if (Math.random() < 0.5) {
                     frenzyActive = true;
-                    frenzyTimeLeft = 12 * (goldMult > 1 ? 1.5 : 1);
+                    frenzyTimeLeft = 40;
                     showFullScreenAlert('🌟 FRÉNÉSIE TAURINE !', `Production x4 pendant ${Math.round(frenzyTimeLeft)}s !`, '🌟', 'gold');
                 } else {
                     const bonus = Math.max(200, Math.floor((getTotalCps() * 30 + getCpc() * 25) * goldMult));
@@ -2164,8 +2192,24 @@
             setTimeout(() => { spawnGoldenCan(); scheduleGoldenCan(); }, delay);
         }
 
+        // Notification « Nouvelle saveur disponible » : une fois par saveur et par manche, dès qu'on peut se l'offrir
+        function openFlavorsTab() {
+            const btn = document.querySelector('.tab-btn[data-tab="flavors"]');
+            if (btn) btn.click();
+        }
+        function checkFlavorAvailability() {
+            FLAVORS_DATA.forEach(f => {
+                if (f.cost <= 0 || state.unlockedFlavors.includes(f.id) || state.flavorNotified.includes(f.id) || state.cans < f.cost) return;
+                state.flavorNotified.push(f.id);
+                _dirty = true;
+                playToneSequence([660, 880], 'sine', 0.12);
+                showAchievementToast('Nouvelle saveur disponible !', `🥫 ${f.name} (+${f.bonusPct}% prod.) pour ${formatNumber(f.cost)} canettes`, '🥫', { tone: 'sky', onClick: openFlavorsTab, duration: 6000 });
+            });
+        }
+
         function checkVictoryAndAchievements() {
             _dirty = true;
+            checkFlavorAvailability();
             if (state.totalCansRun >= GOAL_QUINTILLION && !state.victoryShown) {
                 state.victoryShown = true;
                 const overlay = document.getElementById('victory-modal-overlay');
@@ -2762,6 +2806,9 @@
                 const def = getDefaultState();
                 state = Object.assign(def, parsed);
                 state.generators = Object.assign(def.generators, parsed.generators || {});
+                if (!Array.isArray(parsed.flavorNotified)) {
+                    state.flavorNotified = FLAVORS_DATA.filter(f => f.cost > 0 && state.cans >= f.cost).map(f => f.id);
+                }
                 migrateState();
             } catch (e) { state = getDefaultState(); }
         }
